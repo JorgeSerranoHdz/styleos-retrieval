@@ -1,0 +1,10 @@
+[
+  {"id":"pink-cap","description":"Pale pink cotton baseball cap with an adjustable back strap.","types":["Cap"],"cue":"Gorra rosa claro con visera de béisbol."},
+  {"id":"yellow-cap","description":"Yellow baseball cap in plain cotton twill.","types":["Cap"],"cue":"Gorra amarilla de béisbol."},
+  {"id":"purple-hat","description":"Purple rib-knit beanie with a wide turn-up.","types":["Beanie"],"cue":"Gorro morado con vuelta."},
+  {"id":"beige-vest","description":"Beige padded gilet with a front zipper and side pockets.","types":["Outdoor Waistcoat"],"cue":"Chaleco beige acolchado con cremallera."},
+  {"id":"white-vest","description":"White sleeveless quilted vest with a full zip.","types":["Outdoor Waistcoat"],"cue":"Chaleco blanco acolchado con cremallera."},
+  {"id":"blue-sandal","description":"Sandalia azul lisa con tiras anchas para la piscina.","types":["Sandals"],"cue":"Sandalia azul de piscina."},
+  {"id":"black-bucket","description":"Black cotton bucket hat with a downward brim.","types":["Bucket hat"],"cue":"Sombrero pescador negro."},
+  {"id":"red-tie","description":"Red silk tie with a classic narrow blade.","types":["Tie"],"cue":"Corbata roja de corte estrecho."}
+]

@@ -1,0 +1,25 @@
+{
+  "revision": "extractive-source-transfer-r3",
+  "queries": [
+    {
+      "id": "cx-01",
+      "text": "I want to dress like Jean-Paul Belmondo",
+      "family": "person"
+    },
+    {
+      "id": "cx-02",
+      "text": "I want to dress like Sidney Poitier",
+      "family": "person"
+    },
+    {
+      "id": "cx-03",
+      "text": "Clothes inspired by Northern soul style",
+      "family": "subculture"
+    },
+    {
+      "id": "cx-04",
+      "text": "Clothes inspired by rockabilly style",
+      "family": "subculture"
+    }
+  ]
+}

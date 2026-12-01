@@ -1,0 +1,14 @@
+[
+  {"id":"o6-lit-1","family":"literal","mode":"item","query":"Una sudadera azul marino lisa, sin capucha.","search":null},
+  {"id":"o6-lit-2","family":"literal","mode":"item","query":"Loose beige linen trousers.","search":null},
+  {"id":"o6-occ-1","family":"occasion","mode":"ideas","query":"Ideas para ir al cine y caminar después una noche fresca.","search":null},
+  {"id":"o6-occ-2","family":"occasion","mode":"ideas","query":"Comfortable clothes for working at a café for an afternoon.","search":null},
+  {"id":"o6-sty-1","family":"style","mode":"ideas","query":"Quiero ropa inspirada en los sapeurs de Brazzaville.","search":"Sapeurs Brazzaville clothing style"},
+  {"id":"o6-sty-2","family":"style","mode":"ideas","query":"I'd like a 1990s Britpop look.","search":"Britpop 1990s menswear clothing style"},
+  {"id":"o6-sty-3","family":"style","mode":"ideas","query":"Algo corporate goth para la oficina, sin corbata.","search":"corporate goth office clothing style"},
+  {"id":"o6-sty-4","family":"style","mode":"ideas","query":"Show me French BCBG menswear.","search":"BCBG French menswear clothing style"},
+  {"id":"o6-per-1","family":"person","mode":"ideas","query":"Me interesa cómo viste Tyler, the Creator fuera del escenario.","search":"Tyler the Creator off duty clothing style"},
+  {"id":"o6-per-2","family":"person","mode":"ideas","query":"I'd like Harry Belafonte's offstage style in the 1950s.","search":"Harry Belafonte 1950s offstage clothing style"},
+  {"id":"o6-per-3","family":"person","mode":"ideas","query":"Quiero vestir como Liam Gallagher fuera del escenario en los noventa.","search":"Liam Gallagher 1990s offstage clothing style"},
+  {"id":"o6-per-4","family":"person","mode":"ideas","query":"Something inspired by David Byrne on stage in Stop Making Sense in 1984.","search":"David Byrne Stop Making Sense 1984 stage clothing style"}
+]

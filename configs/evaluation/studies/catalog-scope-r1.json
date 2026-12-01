@@ -1,0 +1,24 @@
+{
+  "queries": [
+    {
+      "id": "scope-01",
+      "text": "Clothes inspired by the British two-tone scene."
+    },
+    {
+      "id": "scope-02",
+      "text": "I want the off-duty style of Paul Newman."
+    },
+    {
+      "id": "scope-03",
+      "text": "What would suit a 1990s b-boy dance session?"
+    },
+    {
+      "id": "scope-04",
+      "text": "I need something to carry a camera and a notebook on the train."
+    },
+    {
+      "id": "scope-05",
+      "text": "Ideas for a breezy afternoon at a sailing club."
+    }
+  ]
+}

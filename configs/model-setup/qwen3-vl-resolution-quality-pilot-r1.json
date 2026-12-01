@@ -1,0 +1,110 @@
+{
+  "schema_version": "1",
+  "config_id": "qwen3-vl-resolution-quality-pilot-r1",
+  "state": "frozen",
+  "content_checksum": "sha256:2bd714c5d3cf1f3acb09d17ea2fc5dc612857259771a247a8e5226781cd3056c",
+  "revision": "r1",
+  "encoder_config_id": "qwen3-vl-embedding-2b-r3",
+  "encoder_config_checksum": "sha256:49d4dfe6758e13375fb4cf0e8a0fb871d61f14ef9ae09f802c1a6fdae19a2d0d",
+  "catalog_path": "data/derived/hm-menswear/catalog-r1/catalog.jsonl",
+  "eligible_set_path": "data/derived/hm-menswear/catalog-r1/eligible-product-set.json",
+  "metadata_documents_path": "data/derived/hm-menswear/catalog-r1/metadata-documents.jsonl",
+  "image_outcomes_path": "data/derived/hm-menswear/catalog-r1/image-acquisition-r1.json",
+  "image_dir": "data/raw/hm-menswear/catalog-r1/images",
+  "output_dir": "data/derived/evaluation/visual-resolution-quality-pilot-r1",
+  "product_groups": {
+    "upper_body": "Garment Upper body",
+    "lower_body": "Garment Lower body",
+    "accessories": "Accessories",
+    "footwear": "Shoes",
+    "underwear": "Underwear",
+    "swimwear": "Swimwear"
+  },
+  "products_per_group": 30,
+  "sample_seed": "styleos-resolution-quality-pilot-r1",
+  "presentation_seed": "styleos-resolution-presentation-r1",
+  "queries": [
+    {
+      "query_id": "everyday-casual-01",
+      "family": "everyday_casual",
+      "language": "es",
+      "text": "Ropa casual de hombre para un fin de semana relajado, cómoda y actual."
+    },
+    {
+      "query_id": "everyday-casual-02",
+      "family": "everyday_casual",
+      "language": "es",
+      "text": "Un look minimalista de hombre en tonos neutros para el día a día."
+    },
+    {
+      "query_id": "everyday-casual-03",
+      "family": "everyday_casual",
+      "language": "es",
+      "text": "Ropa deportiva casual de hombre para caminar y hacer recados."
+    },
+    {
+      "query_id": "everyday-casual-04",
+      "family": "everyday_casual",
+      "language": "en",
+      "text": "Comfortable men's loungewear for a quiet day at home."
+    },
+    {
+      "query_id": "occasion-smart-01",
+      "family": "occasion_smart",
+      "language": "es",
+      "text": "Un look smart casual de hombre para trabajar en una oficina informal."
+    },
+    {
+      "query_id": "occasion-smart-02",
+      "family": "occasion_smart",
+      "language": "es",
+      "text": "Ropa ligera de hombre para una cita de verano por la noche."
+    },
+    {
+      "query_id": "occasion-smart-03",
+      "family": "occasion_smart",
+      "language": "en",
+      "text": "A relaxed men's outfit for dinner with friends."
+    },
+    {
+      "query_id": "occasion-smart-04",
+      "family": "occasion_smart",
+      "language": "en",
+      "text": "A simple all-black men's outfit for an evening out."
+    },
+    {
+      "query_id": "seasonal-style-01",
+      "family": "seasonal_style",
+      "language": "es",
+      "text": "Un conjunto urbano de entretiempo con capas sencillas y fáciles de combinar."
+    },
+    {
+      "query_id": "seasonal-style-02",
+      "family": "seasonal_style",
+      "language": "es",
+      "text": "Un conjunto de invierno para la ciudad, cálido y práctico."
+    },
+    {
+      "query_id": "seasonal-style-03",
+      "family": "seasonal_style",
+      "language": "es",
+      "text": "Ropa de hombre para un día de playa y baño en verano."
+    },
+    {
+      "query_id": "seasonal-style-04",
+      "family": "seasonal_style",
+      "language": "en",
+      "text": "A modern men's streetwear look with simple layers and clean sneakers."
+    }
+  ],
+  "visual_token_budgets": [256, 512, 768],
+  "reference_visual_tokens": 768,
+  "batch_size": 1,
+  "top_k": 10,
+  "maximum_pool_pairs": 240,
+  "noninferiority_margin": 0.02,
+  "family_regression_margin": 0.05,
+  "minimum_queries_with_relevant": 9,
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20260827
+}

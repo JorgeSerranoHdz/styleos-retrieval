@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StyleOS · Revisión cultural</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;max-width:1200px;margin:24px auto;padding:0 18px;color:#25332d;background:#faf9f5}header,nav,footer{display:flex;gap:15px;align-items:center;flex-wrap:wrap}main{display:grid;grid-template-columns:1fr 1fr;gap:15px}section{background:white;border:1px solid #d4dacf;border-radius:8px;padding:12px}h1,h2,h3{line-height:1.15}button,select{font:inherit;padding:5px}article{display:grid;grid-template-columns:32% 1fr;gap:10px;align-items:center;border-top:1px solid #eee;padding:5px}img{width:100%;height:108px;object-fit:contain}small{display:block}label{display:block;margin:12px 0}footer{margin:18px 0}button{cursor:pointer}@media(max-width:650px){main{gap:5px}section{padding:8px}article{display:block}img{height:90px}}
+</style>
+<h1>Revisión cultural</h1><p id="phase"></p>
+<nav><label>Consulta <select id="query"></select></label><span id="count"></span></nav>
+<h2 id="request"></h2><main id="lists"></main>
+<label>¿Cuál prefieres? <select id="pref"><option value="">Seleccionar</option><option value="left">Izquierda</option><option value="right">Derecha</option><option value="tie">Empate</option><option value="neither">Ninguna</option></select></label>
+<label id="strengthLabel">Diferencia <select id="strength"><option value="">Seleccionar</option><option value="slight">Ligera</option><option value="clear">Clara</option></select></label>
+<footer><button id="next">Siguiente</button><button id="export">Exportar valoración</button></footer><p id="status" role="status"></p>
+<script>
+const data = __DATA__;
+const el = id => document.getElementById(id);
+const key = 'styleos-cultural-' + data.batch;
+let ratings = {};
+try { ratings = JSON.parse(localStorage.getItem(key) || '{}'); } catch {}
+const tasks = ['meaning','feed'].flatMap(part => data.rows.map(row => ({part,row})));
+const select = el('query');
+tasks.forEach(({part}, i) => select.add(new Option((part==='meaning'?'Interpretación':'Prendas')+' '+(i%data.rows.length+1),i)));
+const current = () => tasks[select.selectedIndex];
+function rating(part,row) { return (ratings[row.id] ||= {})[part] ||= {}; }
+function complete(r) {
+  return ['yes','no'].includes(r.left) && ['yes','no'].includes(r.right) &&
+    (['tie','neither'].includes(r.pref) || (['left','right'].includes(r.pref) && ['slight','clear'].includes(r.strength)));
+}
+function refresh() {
+  const {part,row}=current(),r=rating(part,row);
+  el('pref').value=r.pref||''; el('strength').value=r.strength||'';
+  el('strengthLabel').hidden=!['left','right'].includes(r.pref);
+  const done=tasks.filter(({part,row})=>complete(rating(part,row))).length;
+  el('count').textContent=done+' de '+tasks.length+' valoraciones';
+  el('export').disabled=done!==tasks.length;
+}
+function save(field,value) {
+  const {part,row}=current(),r=rating(part,row);
+  r[field]=value;
+  if(field==='pref' && !['left','right'].includes(value)) delete r.strength;
+  try {localStorage.setItem(key,JSON.stringify(ratings));} catch {}
+  refresh();
+}
+function node(tag,text) { const n=document.createElement(tag); n.textContent=text; return n; }
+function draw(){
+  const {part,row}=current(),r=rating(part,row),meaning=part==='meaning';
+  el('phase').textContent=(data.mode==='fake'?'Simulación · ':'')+(meaning?'Valora si la interpretación identifica el estilo y el contexto pedidos.':'Valora las prendas para esta petición dentro de la oferta de H&M. La posición de los métodos puede cambiar.');
+  el('request').textContent=row.text; el('lists').replaceChildren();
+  for(const side of ['left','right']){
+    const section=node('section','');section.append(node('h3',side==='left'?'Izquierda':'Derecha'));
+    if(meaning) section.append(node('p',row.meaning[side]));
+    else for(const p of row.feed[side]){
+      const card=node('article',''),img=document.createElement('img');
+      img.src=data.images[p.id];img.alt=p.name;
+      const title=node('strong',p.name);title.append(node('small',p.type+' · '+p.color));
+      card.append(img,title);section.append(card);
+    }
+    if(!meaning && !row.feed[side].length) section.append(node('p','Sin resultados'));
+    const label=node('label',meaning?'¿Es fiel a la petición? ':'¿Es útil la lista? '),answer=document.createElement('select');
+    for(const [v,t] of [['','Seleccionar'],['yes','Sí'],['no','No']]) answer.add(new Option(t,v));
+    answer.value=r[side]||'';answer.onchange=()=>save(side,answer.value);label.append(answer);section.append(label);el('lists').append(section);
+  }
+  refresh();
+}
+select.onchange=draw; el('pref').onchange=()=>save('pref',el('pref').value);
+el('strength').onchange=()=>save('strength',el('strength').value);
+el('next').onclick=()=>{select.selectedIndex=(select.selectedIndex+1)%tasks.length;draw();};
+el('export').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({mode:data.mode,batch:data.batch,ratings},null,2)],{type:'application/json'}));
+  a.download='styleos-cultural-'+data.mode+'-'+data.batch.slice(0,12)+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);el('status').textContent='Valoración exportada.';
+};
+draw();
+</script></html>

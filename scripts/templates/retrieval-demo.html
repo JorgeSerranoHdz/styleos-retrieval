@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyleOS · Búsqueda de prendas</title>
+<style>
+:root{color-scheme:light;--ink:#1e2925;--pine:#184c3c;--paper:#f8f7f2;--line:#d1d6cc;--muted:#52645b;font:16px/1.5 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,56px)}
+header{height:80px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font-family:"Instrument Serif",Georgia,serif;font-size:2.3rem;letter-spacing:-.065em}
+.logo i{color:var(--pine)}
+header small,.meta{color:var(--muted)}
+main{padding-bottom:60px}
+
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.05em;line-height:1.05}
+h1{font-size:clamp(2.7rem,6vw,5.5rem);margin:.65em 0 .35em}
+h2{font-size:clamp(1.7rem,3vw,2.6rem);margin:0}
+.modes{display:inline-flex;border-bottom:1px solid var(--line);gap:22px}
+.modes label{padding:10px 1px;position:relative;cursor:pointer;color:var(--muted)}
+.modes input{position:absolute;opacity:0}
+.modes label:has(:checked){color:var(--pine);box-shadow:0 2px var(--pine);font-weight:650}
+.modes label:focus-within{outline:2px solid var(--pine)}
+form p{margin:14px 0 8px}
+label[for=query]{display:block;margin:20px 0 6px;font-weight:600}
+.inputrow{display:flex;gap:8px;max-width:860px}
+.inputrow input{min-width:0;flex:1;background:white;border:1px solid #a7b3a9;padding:14px 16px;border-radius:5px}
+.inputrow button{border:0;color:white;background:var(--pine);padding:12px 24px;border-radius:5px;cursor:pointer;font-weight:650}
+input,button{font:inherit}
+.inputrow button:disabled{opacity:.65}
+form{margin-bottom:24px}
+#session{font-size:.83rem;color:var(--muted);margin:8px 0}
+#status{min-height:1.4em;color:var(--pine)}
+#status[role=alert]{color:#8a331f}
+
+.sectionhead{display:flex;gap:10px;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding:18px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px}
+article{min-width:0}
+article a{display:block;background:#efefeb}
+img{width:100%;aspect-ratio:4/5;display:block;object-fit:contain;mix-blend-mode:multiply}
+h3{font-size:1rem;margin:9px 0 0;overflow-wrap:anywhere}
+.meta,details{font-size:.85rem}
+summary{cursor:pointer;color:var(--pine);margin-top:6px}
+details p{margin:4px 0}
+#provenance{margin-top:25px}
+
+@media(max-width:660px){header{height:62px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+.inputrow{flex-wrap:wrap}
+.inputrow button{padding:10px 14px}
+.sectionhead{align-items:flex-start;flex-wrap:wrap}
+.modes{gap:15px}
+header small{font-size:.77rem}
+}
+
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">Style<i>OS</i></span>
+  <small>Catálogo H&amp;M · Menswear</small>
+</header>
+<main>
+  <h1>Explora el catálogo</h1>
+  <form id="search">
+    <div class="modes" role="group" aria-label="Modo de búsqueda">
+      <label><input type="radio" name="mode" value="ideas" checked>Dame ideas</label>
+      <label><input type="radio" name="mode" value="item">Buscar una prenda</label>
+    </div>
+    <label for="query" id="question">¿Para qué ocasión o estilo?</label>
+    <div class="inputrow">
+      <input id="query" required maxlength="500" lang="en" placeholder="Clothes for a relaxed evening at a jazz club">
+      <button id="submit">Buscar</button>
+    </div>
+    <p id="session">Consultas en inglés. Al buscar se cargarán Bonsai y Qwen por turnos en este Mac.</p>
+  </form>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div class="sectionhead">
+    <h2 id="heading">Del catálogo</h2>
+    <span class="meta" id="count"></span>
+  </div>
+  <div class="grid" id="products"></div>
+  <details hidden id="plan"><summary>Ver el plan de búsqueda</summary><p id="interpretation"></p><ul id="branches"></ul></details>
+  <details hidden id="provenance"><summary>Datos de la búsqueda</summary><p id="source"></p></details>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const form = byId('search');
+let fake = false;
+let planner = 'Bonsai';
+let busy = false;
+
+function element(tag, text) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  return node;
+}
+
+function productCard(product) {
+  const card = element('article');
+  const link = element('a');
+  const photo = element('img');
+  photo.src = product.image;
+  photo.alt = product.name;
+  link.href = product.image;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.append(photo);
+  card.append(link, element('h3', product.name));
+  if (product.type) {
+    const metadata = element('div', [product.type, product.color].filter(Boolean).join(' · '));
+    metadata.className = 'meta';
+    const details = element('details');
+    const text = [product.description, 'H&M ' + product.id].filter(Boolean).join(' · ');
+    details.append(element('summary', 'Ficha de la prenda'), element('p', text));
+    card.append(metadata, details);
+  }
+  return card;
+}
+
+function updateMode() {
+  const ideas = form.elements.mode.value === 'ideas';
+  byId('question').textContent = ideas ? '¿Para qué ocasión o estilo?' : '¿Qué prenda buscas?';
+  const terra = planner === 'Terra';
+  byId('query').lang = terra ? 'es' : 'en';
+  byId('query').placeholder = terra
+    ? (ideas ? 'Quiero vestir como Run-DMC' : 'Un polo azul marino de algodón')
+    : (ideas ? 'Clothes for a relaxed evening at a jazz club' : 'A navy blue cotton polo shirt');
+  const method = ideas && terra ? 'Terra prepara el plan y Qwen busca en el catálogo local.'
+    : (ideas ? 'Bonsai prepara el plan y Qwen busca en el catálogo local.' : 'Qwen busca directamente en el catálogo local.');
+  byId('session').textContent = fake ? 'Simulación técnica con resultados de prueba.' : method;
+}
+
+function message(text, error = false) {
+  byId('status').setAttribute('role', error ? 'alert' : 'status');
+  byId('status').textContent = text;
+}
+
+form.addEventListener('change', updateMode);
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (busy) return;
+  const query = byId('query').value.trim();
+  const mode = form.elements.mode.value;
+  if (!query) {
+    message('Escribe una consulta.', true);
+    byId('query').focus();
+    return;
+  }
+  busy = true;
+  for (const control of form.elements) control.disabled = true;
+  message(mode === 'ideas' ? 'Interpretando tu petición y buscando prendas…' : 'Buscando la prenda en el catálogo…');
+  byId('heading').textContent = 'Resultados';
+  byId('count').textContent = '';
+  byId('provenance').hidden = true;
+  byId('plan').hidden = true;
+  byId('plan').open = false;
+  byId('products').replaceChildren();
+  try {
+    const response = await fetch('/api/search', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({mode, query})
+    });
+    const data = await response.json();
+    if (!response.ok) throw Error(data.error || 'No se pudo completar la búsqueda.');
+    byId('heading').textContent = data.query;
+    if (data.question) {
+      message(data.question);
+      byId('query').value = query + ' ';
+      return;
+    }
+    byId('products').replaceChildren(...data.products.map(productCard));
+    if (data.plan) {
+      byId('interpretation').textContent = data.plan.interpretation;
+      byId('branches').replaceChildren(...data.plan.searches.map(search =>
+        element('li', search.description)));
+      byId('plan').hidden = false;
+    }
+    byId('count').textContent = data.products.length === 1 ? '1 prenda' : data.products.length + ' prendas';
+    message(data.products.length ? '' : 'No se encontraron prendas para esta petición.');
+    const method = mode === 'ideas' ? 'Dame ideas · ' + planner + ' + Qwen' : 'Buscar una prenda · Qwen';
+    const ranking = mode === 'ideas' && data.ranking ? ' · Ranking ' + data.ranking : '';
+    byId('source').textContent = (data.fake ? 'Simulación · ' : '') + method + ranking + ' · ' + data.catalogue_size + ' artículos · ' + data.revision.slice(0, 19);
+    byId('provenance').hidden = false;
+  } catch (error) {
+    message(error.message, true);
+  } finally {
+    busy = false;
+    for (const control of form.elements) control.disabled = false;
+  }
+});
+
+const samples = [
+  ['0735833002', 'PARK Harrington jacket'], ['0900860001', 'MICHI Lee resort shirt'],
+  ['0904095002', 'PARIS Half Zip'], ['0828317001', 'Overlord']
+];
+byId('products').replaceChildren(...samples.map(([id, name]) => productCard({id, name, image: '/images/' + id + '.jpg'})));
+fetch('/api/status').then(response => response.json()).then(status => {
+  fake = status.fake;
+  planner = status.planner || 'Bonsai';
+  updateMode();
+}).catch(() => message('El servidor local no responde.', true));
+</script>
+</body>
+</html>

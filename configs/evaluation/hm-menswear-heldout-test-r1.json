@@ -1,0 +1,24 @@
+{
+  "schema_version": "1",
+  "config_id": "hm-menswear-heldout-test-r1",
+  "state": "frozen",
+  "selected_systems": ["text_only", "image_only", "weighted_rrf_alpha_0_80"],
+  "encoder_config_id": "qwen3-vl-embedding-2b-r3",
+  "encoder_config_checksum": "sha256:49d4dfe6758e13375fb4cf0e8a0fb871d61f14ef9ae09f802c1a6fdae19a2d0d",
+  "query_instruction": "Retrieve fashion products relevant to the user's request.",
+  "output_dir": "data/derived/evaluation/hm-menswear-full-catalog-fusion-r2/heldout-test-r1",
+  "queries": [
+    {"query_id":"test-informal-interview","text":"Prendas sobrias y actuales para una entrevista de trabajo en una empresa informal."},
+    {"query_id":"test-day-wedding","text":"Ropa elegante de hombre para una boda de día sin necesidad de traje completo."},
+    {"query_id":"test-coffee-first-date","text":"Prendas cuidadas pero naturales para una primera cita en una cafetería."},
+    {"query_id":"test-creative-office","text":"Ropa actual con personalidad para trabajar en una oficina creativa."},
+    {"query_id":"test-hot-terrace","text":"Ropa ligera y moderna para tomar algo en una terraza una tarde calurosa."},
+    {"query_id":"test-cold-sightseeing","text":"Prendas cálidas y cómodas para hacer turismo en una ciudad fría."},
+    {"query_id":"test-spring-weekend","text":"Capas ligeras y casuales para un fin de semana de primavera."},
+    {"query_id":"test-earth-tone-minimal","text":"Ropa minimalista de hombre en beige, blanco roto y tonos tierra."},
+    {"query_id":"test-sunday-market","text":"Prendas relajadas pero estilosas para pasear por un mercado un domingo."},
+    {"query_id":"test-creative-event","text":"Prendas modernas y con carácter para un evento creativo informal."},
+    {"query_id":"test-country-weekend","text":"Prendas cómodas y versátiles para pasar un fin de semana fuera de la ciudad."},
+    {"query_id":"test-after-work-drink","text":"Ropa que funcione en una oficina informal y después para tomar algo."}
+  ]
+}

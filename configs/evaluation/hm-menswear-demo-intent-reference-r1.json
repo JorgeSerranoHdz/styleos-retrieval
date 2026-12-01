@@ -1,0 +1,38 @@
+{
+  "schema_version": "1",
+  "config_id": "hm-menswear-demo-intent-reference-r1",
+  "state": "frozen",
+  "content_checksum": "sha256:99683c4eee1adbad6ef098e95435a850cea9d9262105b9931c01d4c22162d9b3",
+  "purpose": "Human review of proposed reference meanings and known suitable catalogue examples before a controlled query-translation diagnostic. Proposals are not approved expansions.",
+  "source_config_path": "configs/evaluation/hm-menswear-demo-candidate-coverage-r1.json",
+  "source_config_checksum": "sha256:1e52e0723548901b4596404a0e3cd45f2612cce46d333bde664d020cf7dfe03b",
+  "source_candidates_path": "data/derived/evaluation/hm-menswear-demo-candidate-coverage-r1/official/candidates.json",
+  "source_candidates_checksum": "sha256:4368f552f7e4c3ec80c8ffcbf8e91d19d786fe54944c467610a91c7fb46426d7",
+  "source_judgments_path": "data/derived/evaluation/hm-menswear-demo-candidate-coverage-r1/official/owner-judgments-r1.jsonl",
+  "source_judgments_checksum": "sha256:ce0acab32fc6bd55b918cd8dee3a8c032357aeafcd03913e562dea198ad5d0a5",
+  "output_dir": "data/derived/evaluation/hm-menswear-demo-intent-reference-r1",
+  "queries": [
+    {
+      "query_id": "dev-demo-first-date",
+      "original": "I want clothes for a first date.",
+      "proposed_reference": "Relaxed smart-casual clothing for a first date: attractive and put-together, with an easy, approachable feel, comfortable fits, tactile fabrics and understated details.",
+      "interpretation_note": "Smart casual is your stated preference for this diagnostic; it is not inherent in every first-date request.",
+      "exclusions_for_review": "Overly formal or business-like clothing. These exclusions are review guidance and are not added to the encoder text."
+    },
+    {
+      "query_id": "dev-demo-rave",
+      "original": "I want clothes for a rave.",
+      "proposed_reference": "Underground electronic-club and rave style: expressive, edgy streetwear with dance-friendly movement, lightweight fabrics, utilitarian details and bold textures.",
+      "interpretation_note": "This proposes an underground electronic-party interpretation. Edit it if your meaning of rave differs; the original remains unchanged.",
+      "exclusions_for_review": "Christmas or other seasonal novelty clothing and fancy-dress costumes. These exclusions are review guidance and are not added to the encoder text."
+    },
+    {
+      "query_id": "dev-demo-tech-bro",
+      "original": "I want tech-bro style clothes for the office.",
+      "proposed_reference": "Contemporary tech-industry office casual: practical and comfortable, with casual denim, fleece or knit layers, easy proportions and understated everyday fabrics.",
+      "interpretation_note": "Denim and fleece come from your feedback. This is a reference test, not a hardcoded production mapping from tech-bro to specific clothes.",
+      "exclusions_for_review": "Business suits and strongly formal tailoring. These exclusions are review guidance and are not added to the encoder text."
+    }
+  ],
+  "successful_control_query_ids": ["dev-demo-beach-dinner", "dev-demo-formal-office"]
+}

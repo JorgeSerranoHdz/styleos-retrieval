@@ -1,0 +1,23 @@
+{
+  "revision": "preference-pilot-r1",
+  "profiles": {
+    "black": [
+      "Black"
+    ],
+    "white": [
+      "White",
+      "Off White"
+    ]
+  },
+  "types": [
+    "Shirt",
+    "T-shirt",
+    "Sweater",
+    "Trousers"
+  ],
+  "draws": [
+    1,
+    2,
+    3
+  ]
+}

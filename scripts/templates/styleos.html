@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyleOS — Find your style</title>
+<meta name="description" content="Discover clothes inspired by a style, an icon, or an occasion. Browse the H&M catalogue.">
+<style>
+:root{color-scheme:light;--ink:#211f1b;--paper:#faf7ef;--orange:#ff6944;--line:#ded8cd;--muted:#625d55}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 "Helvetica Neue",Arial,sans-serif}
+.shell{width:min(1320px,calc(100% - 96px));margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:23px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;font-size:1.7rem;font-weight:850;letter-spacing:-.07em}
+.brand-mark{display:grid;place-items:center;width:33px;height:33px;border-radius:50%;background:var(--orange);font-size:1.28rem;line-height:1}
+.catalogue{display:inline-flex;align-items:center;gap:7px;font-size:.875rem;color:var(--muted);white-space:nowrap}
+.catalogue-logo{display:block;width:30px;height:auto}
+.hero{display:grid;grid-template-columns:1.14fr .86fr;gap:clamp(26px,5vw,82px);align-items:center;padding:clamp(44px,6vw,95px) 0}
+h1{font-size:clamp(3.5rem,7.2vw,7.4rem);line-height:.86;letter-spacing:-.083em;margin:0;font-weight:850}
+h1 em{display:block;font-family:Georgia,serif;font-weight:400;letter-spacing:-.087em}
+.intro{margin:26px 0 24px;max-width:34rem;color:var(--muted);font-size:clamp(1rem,1.45vw,1.175rem)}
+.search{display:flex;gap:8px;border:1px solid #302b26;background:white;border-radius:9px;padding:6px;box-shadow:4px 4px 0 #302b26}
+input,button{font:inherit}
+input{border:0;background:none;padding:11px 9px;width:100%;min-width:0;color:var(--ink);border-radius:4px}
+button{cursor:pointer;border-radius:5px}
+.submit{padding:0 21px;background:var(--orange);font-weight:780;color:#21130d;border:0}
+.submit:disabled{cursor:wait;opacity:.7}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #96502e;outline-offset:3px}
+.collage{position:relative;isolation:isolate;aspect-ratio:1.2;overflow:hidden;background:var(--orange);border-radius:4px}
+.collage::before{content:"";position:absolute;inset:8%;border:1px solid #822e1d5e;border-radius:50%;transform:rotate(-23deg) scale(1.2,.92)}
+.collage img{position:absolute;width:46%;height:69%;object-fit:cover;background:#f1eeeb;border:5px solid #fffaf1;box-shadow:6px 12px 24px #7027124d}
+.collage img:nth-child(1){left:10%;top:15%;transform:rotate(-13deg)}
+.collage img:nth-child(2){left:46%;top:10%;transform:rotate(11deg)}
+.collage img:nth-child(3){left:53%;top:52%;width:35%;height:38%;transform:rotate(-8deg);object-fit:contain}
+.collage span{position:absolute;left:8%;bottom:8%;font-size:clamp(1.7rem,4vw,4.2rem);line-height:1;color:#2b160f}
+.results{border-top:1px solid var(--line);padding:30px 0 48px;scroll-margin-top:18px}
+.results h2{font-size:clamp(1.55rem,3.5vw,3rem);letter-spacing:-.055em;line-height:1.05;margin:0;overflow-wrap:anywhere}
+.summary{margin:12px 0 0;color:var(--muted);max-width:62ch}
+.summary:empty{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:25px 12px}
+.grid:not(:empty){margin-top:22px}
+.product{margin:0;min-width:0}
+.product img{width:100%;aspect-ratio:4/5;object-fit:contain;display:block;mix-blend-mode:multiply}
+.photo{background:#f1eee8;border-radius:4px;overflow:hidden}
+.product h3{font-size:.97rem;line-height:1.3;margin:9px 0 0}
+.product p{font-size:.875rem;color:var(--muted);margin:3px 0 0}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:14px 0 24px;color:var(--muted);font-size:.875rem}
+[hidden]{display:none}
+@media(max-width:900px){.shell{width:calc(100% - 48px)}.hero{gap:28px}h1{font-size:clamp(3.2rem,8.3vw,5.4rem)}}
+@media(min-width:901px){
+  :root{--hero-height:clamp(220px,30svh,320px)}
+  header{padding:12px 0}
+  .hero{grid-template-columns:1.4fr 1fr;height:var(--hero-height);padding:16px 0;gap:40px}
+  h1{font-size:clamp(2.6rem,5.8svh,4rem)}
+  .intro{margin:8px 0 10px;max-width:none;font-size:.95rem;line-height:1.4}
+  input{padding:8px 9px}
+  .collage{height:100%;width:auto;max-width:100%;aspect-ratio:1.5;justify-self:end}
+  .collage span{font-size:2.5rem}
+  .results{padding:16px 0 20px}
+  .results h2{font-size:clamp(1.4rem,2vw,1.9rem)}
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 16px}
+  .grid:not(:empty){margin-top:14px}
+  .product img{height:clamp(90px,calc((100svh - var(--hero-height) - 270px)/2),240px);aspect-ratio:auto}
+  .product h3{margin-top:6px;font-size:.9rem}
+  .product p{margin-top:1px;font-size:.8rem}
+  footer{padding:10px 0 14px}
+}
+@media(max-width:660px){.shell{width:calc(100% - 32px)}header{padding:14px 0}.hero{grid-template-columns:1fr;padding:36px 0}.collage{max-height:340px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.submit{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✳</span>StyleOS</a>
+  <span class="catalogue">
+    <!-- H&M wordmark vector from https://commons.wikimedia.org/wiki/File:H%26M-Logo.svg -->
+    <svg class="catalogue-logo" xmlns="http://www.w3.org/2000/svg" viewBox="10.63 8.863 708.662 467.493" role="img" aria-label="H&amp;M">
+      <g transform="translate(-4386.46913,-568.248104)" fill="#CC071E">
+      <path d="M4895.119,591.292c25.74-12.642,38.496-10.983,38.783,1.831 c0.344,16.646-2.117,38.782-3.891,54.799c-9.553,87.055-25.512,158.191-26.713,247.574 c42.043-108.843,77.279-184.492,122.697-277.662c14.416-29.688,23.625-24.139,35.465-29.402 c46.105-20.535,47.822-7.951,41.814,17.161c-22.365,93.01-79.625,385.858-88.375,430.951c-2.518,13.047-16.703,7.516-20.365,2.414 c-16.416-22.709-34.949-23.064-32.891-38.165c10.297-75.181,47.363-263.808,57.031-308.254 c-49.252,100.972-100.332,227.199-126.588,298.77c-5.549,15.198-15.674,14.083-21.965,2.963 c-8.867-15.621-26.084-23.596-28.945-42.055c-8.98-58.688,10.297-170.552,12.984-241.322 c-26.826,77.308-71.844,227.399-91.579,295.211c-8.122,28.058-35.236,23.481-28.029-3.866 c29.973-113.803,94.555-315.078,122.469-387.438C4863.602,597.755,4880.818,598.327,4895.119,591.292"/>
+      <path d="M4731.637,577.334c-8.694-2.116-33.92,11.498-49.422,14.186 c-4.919,0.858-9.61,6.063-11.269,9.782c-24.826,57.03-47.077,111.394-66.354,160.919c-24.654,4.21-53.483,9.753-85.745,17 c23.109-59.278,46.448-117.744,69.214-173.973c11.211-27.686-18.304-30.317-29.745-2.288 c-14.873,36.438-42.73,104.708-73.562,184.281c-22.652,5.554-46.676,11.903-71.788,19.157 c-18.248,5.268-18.991,10.13-11.097,21.073c4.347,6.093,13.328,5.479,17.446,9.821c10.64,11.252,17.104,24.711,36.151,26.748 c-16.989,45.446-33.978,92.312-49.365,137.438c-9.667,28.326,17.847,34.12,28.43,4.146c17.046-48.318,35.007-97.22,53.483-145.978 c15.387-3.576,52.625-11.596,87.003-19.055c-27.285,74.785-45.247,131.581-52.053,159.227c-1.258,5.319,0.858,8.271,2.002,10.439 c9.209,13.402,17.961,13.951,29.802,30.522c3.204,4.519,13.958,6.956,17.618-4.17c25.283-76.37,51.31-148.026,75.563-212.264 c10.067-2.202,28.2-6.578,39.297-23.138c19.734-29.391,25.397-23.43,30.146-32.365c5.949-11.217,2.001-21.748-19.048-19.146 c0,0-7.951,0.566-22.652,2.242c23.338-60.09,43.759-111.057,58.46-149.896C4739.188,588.889,4739.817,579.279,4731.637,577.334"/>
+      <path d="M4697.202,967.071c5.434,13.734,22.423,9.575,15.959-7.001 c-6.579-16.887-22.938-67.722-27.229-84.099c-5.834-22.068,19.449-16.033,6.636-1.606c-10.982,12.406-18.305,17.377-38.611,40.967 c-19.62,22.772-14.3,52.323,6.693,58.85c23.681,7.367,44.56-18.728,57.487-37.873c12.527-18.539,0.4-29.413-12.241-18.453 c-8.123,7.047-17.504,17.869-27,23.704c-7.722,4.696-13.786-0.349-3.489-14.523c11.955-16.411,25.34-30.162,35.293-45.67 c20.307-31.604-19.849-49.822-37.124-29.293c-9.267,10.943-6.921,21.686-4.404,30.906 C4673.234,897.749,4688.335,944.895,4697.202,967.071"/>
+      </g>
+    </svg>
+    <span>catalogue</span>
+  </span>
+</header>
+<main>
+  <section class="hero" aria-labelledby="headline">
+    <div>
+      <h1 id="headline">Find <em>your style.</em></h1>
+      <p class="intro">Describe a look, an occasion, or a piece of clothing and see what’s in the catalogue.</p>
+      <form class="search" id="search" role="search">
+        <input id="query" type="search" aria-label="What do you want to wear?" placeholder="What do you want to wear?" autocomplete="off" maxlength="500" required>
+        <button class="submit" type="submit">Search</button>
+      </form>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <img src="/images/0929336001.jpg" alt="" fetchpriority="high">
+      <img src="/images/0783573001.jpg" alt="">
+      <img src="/images/0522678003.jpg" alt="">
+      <span>✳</span>
+    </div>
+  </section>
+  <section class="results" id="results" aria-labelledby="result-title" hidden>
+    <h2 id="result-title">Results</h2>
+    <p class="summary" id="summary" role="status"></p>
+    <div class="grid" id="products"></div>
+  </section>
+</main>
+<footer><span>StyleOS</span><span id="environment">Independent demo · H&amp;M catalogue</span></footer>
+</div>
+<script>
+const form = document.querySelector('#search');
+const input = document.querySelector('#query');
+const submit = form.querySelector('.submit');
+const results = document.querySelector('#results');
+const heading = document.querySelector('#result-title');
+const summary = document.querySelector('#summary');
+const products = document.querySelector('#products');
+const environment = document.querySelector('#environment');
+
+function productCard(product) {
+  const card = document.createElement('article');
+  card.className = 'product';
+  const photo = document.createElement('div');
+  photo.className = 'photo';
+  const image = document.createElement('img');
+  image.src = product.image;
+  image.alt = product.name;
+  image.loading = 'lazy';
+  photo.append(image);
+  const name = document.createElement('h3');
+  name.textContent = product.name;
+  const color = document.createElement('p');
+  color.textContent = product.color;
+  card.append(photo, name, color);
+  return card;
+}
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const query = input.value.trim();
+  if (!query || submit.disabled) return;
+  submit.disabled = true;
+  submit.textContent = 'Searching…';
+  heading.textContent = query;
+  summary.textContent = 'Searching the H&M catalogue…';
+  products.replaceChildren();
+  results.hidden = false;
+  try {
+    const response = await fetch('/api/search', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({query})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'We couldn’t complete your search.');
+    summary.textContent = data.products.length ? '' : data.question || 'No pieces found for this search.';
+    products.replaceChildren(...data.products.map(productCard));
+    results.scrollIntoView({block: 'nearest', behavior: 'instant'});
+  } catch (error) {
+    summary.textContent = error.message;
+    results.scrollIntoView({block: 'nearest', behavior: 'instant'});
+  } finally {
+    submit.disabled = false;
+    submit.textContent = 'Search';
+  }
+});
+
+fetch('/api/status').then(response => response.json()).then(status => {
+  if (status.fake) environment.textContent = 'Preview · simulated results';
+}).catch(() => {});
+</script>
+</body>
+</html>

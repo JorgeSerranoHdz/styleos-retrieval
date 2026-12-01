@@ -1,0 +1,14 @@
+[
+  {"id":"t01","family":"event","query":"Quiero adaptar para vestir a diario el look de Michael Jackson cuando cantó Billie Jean en Motown 25 en 1983."},
+  {"id":"t02","family":"event","query":"Recreate Bruce Lee’s yellow look in Game of Death as modern menswear separates."},
+  {"id":"t03","family":"event","query":"Quiero un look masculino que recuerde a Rihanna en el descanso de la Super Bowl de 2023, con prendas de diario."},
+  {"id":"t04","family":"person","query":"How could I dress like David Lynch in his everyday public appearances? Give me separate menswear searches."},
+  {"id":"t05","family":"person","query":"Me gusta cómo se vestía André Leon Talley. Quiero llevar esa idea a un abrigo o a capas que pueda usar a diario."},
+  {"id":"t06","family":"subculture","query":"What would capture the early New Romantic look at the Blitz Club in London around 1980? Translate it into wearable menswear."},
+  {"id":"t07","family":"subculture","query":"Quiero vestir como los Miyuki-zoku del barrio de Ginza de 1964. Dame opciones que me pueda poner hoy."},
+  {"id":"t08","family":"subculture","query":"How would you dress like someone in a Ray Petri Buffalo fashion editorial in 1980s London? No skirts or kilts."},
+  {"id":"t09","family":"occasion","query":"Tengo una boda civil a mediodía en julio. La ceremonia es formal, pero quiero prendas frescas, zapato cerrado y nada de corbata."},
+  {"id":"t10","family":"occasion","query":"I am walking a lot on a wet autumn city break and then going straight to a casual dinner. No hiking boots or umbrellas."},
+  {"id":"t11","family":"unknown","query":"Quiero probar el estilo «brinzel quayline». ¿Qué prendas busco?"},
+  {"id":"t12","family":"unknown","query":"Give me a wearable men's version of the velmora stitchwave style."}
+]

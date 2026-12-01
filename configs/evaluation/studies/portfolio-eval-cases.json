@@ -1,0 +1,79 @@
+[
+  {
+    "id": "grey-sweatshirts",
+    "query": "Show me grey sweatshirts",
+    "relevance": {
+      "types": ["Hoodie", "Sweater"],
+      "colors": ["Dark Grey", "Grey", "Light Grey"],
+      "description_pattern": "\\bsweatshirt\\b"
+    }
+  },
+  {
+    "id": "beige-cardigans",
+    "query": "Show me beige cardigans",
+    "relevance": {
+      "types": ["Cardigan"],
+      "colors": ["Beige", "Dark Beige", "Light Beige"]
+    }
+  },
+  {
+    "id": "white-caps",
+    "query": "Enséñame gorras blancas",
+    "relevance": {
+      "types": ["Cap", "Cap/peaked"],
+      "colors": ["Off White", "White"]
+    }
+  },
+  {
+    "id": "green-beanies",
+    "query": "Show me green beanies",
+    "relevance": {
+      "types": ["Beanie", "Hat/beanie"],
+      "colors": ["Dark Green", "Green", "Light Green"]
+    }
+  },
+  {
+    "id": "pink-polos",
+    "query": "Show me pink polos",
+    "relevance": {
+      "types": ["Polo shirt"],
+      "colors": ["Dark Pink", "Light Pink", "Pink"]
+    }
+  },
+  {
+    "id": "red-sneakers",
+    "query": "Show me red sneakers",
+    "relevance": {
+      "types": ["Sneakers"],
+      "colors": ["Dark Red", "Light Red", "Red"]
+    }
+  },
+  {
+    "id": "black-boots",
+    "query": "Show me black boots",
+    "relevance": {
+      "types": ["Boots", "Bootie"],
+      "colors": ["Black"]
+    }
+  },
+  {
+    "id": "white-shirts",
+    "query": "Show me white shirts",
+    "relevance": {
+      "types": ["Shirt"],
+      "colors": ["Off White", "White"]
+    }
+  },
+  {
+    "id": "cobain",
+    "query": "I want an everyday look inspired by Kurt Cobain."
+  },
+  {
+    "id": "finbro",
+    "query": "finbro"
+  },
+  {
+    "id": "techbro",
+    "query": "techbro"
+  }
+]

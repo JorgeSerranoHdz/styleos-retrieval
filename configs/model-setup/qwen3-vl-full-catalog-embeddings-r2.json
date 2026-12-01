@@ -1,0 +1,23 @@
+{
+  "schema_version": "1",
+  "config_id": "qwen3-vl-full-catalog-embeddings-r2",
+  "state": "frozen",
+  "content_checksum": "sha256:5dcdbe3935af8c4454798e245ab0b560253cff00ae35202b9b96518f0e63a3f0",
+  "revision": "r2",
+  "run_id": "hm-menswear-full-catalog-fusion-r2",
+  "artifact_mode": "official",
+  "encoder_config_id": "qwen3-vl-embedding-2b-r3",
+  "encoder_config_checksum": "sha256:49d4dfe6758e13375fb4cf0e8a0fb871d61f14ef9ae09f802c1a6fdae19a2d0d",
+  "expected_count": 12109,
+  "output_dimension": 2048,
+  "batch_size": 1,
+  "chunk_size": 8,
+  "visual_token_budget": 256,
+  "metadata_variant": "compact_core",
+  "expected_input_checksum": "sha256:cef3545644fd3de9b33feb73ccbdd9d141cf1f4f83feae60dce17201230b63cf",
+  "eligible_set_path": "data/derived/hm-menswear/catalog-r1/retrieval-product-set.json",
+  "metadata_documents_path": "data/derived/hm-menswear/catalog-r1/metadata-compact-core-r1/documents.jsonl",
+  "image_outcomes_path": "data/derived/hm-menswear/catalog-r1/image-acquisition-r1.json",
+  "image_dir": "data/raw/hm-menswear/catalog-r1/images",
+  "output_dir": "data/derived/evaluation/hm-menswear-full-catalog-fusion-r2/products"
+}

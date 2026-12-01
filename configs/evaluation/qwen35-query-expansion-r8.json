@@ -1,0 +1,121 @@
+{
+  "content_checksum": "sha256:1582a3d47967658eed867f9a08061e80f2e12b83974d66d3e20f66834c6d07d5",
+  "schema_version": "1",
+  "config_id": "qwen35-query-expansion-r8",
+  "state": "frozen",
+  "model_id": "Qwen/Qwen3.5-4B",
+  "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "checkpoint_cache_dir": "models/huggingface",
+  "runtime_project": "runtime/query-parser",
+  "device": "mps",
+  "dtype": "bfloat16",
+  "local_files_only": true,
+  "do_sample": false,
+  "thinking": false,
+  "max_new_tokens": 128,
+  "output_dir": "data/derived/evaluation/qwen35-query-expansion-r8",
+  "schema_contract_id": "styleos.query_expansion.Expansion/v1",
+  "maximum_run_seconds": 540,
+  "system_prompt": "You expand English fashion searches for a menswear catalogue containing clothing, footwear and wearable accessories. The original search will always be retained by the application. Return only a JSON object with one field, brief: a short English sentence of at most 45 words describing plausible clothing characteristics that help retrieve the requested look. Use a few distinctive, concrete visual cues; mention at most two garment types, only if helpful. Cultural style references may suggest fashion associations, but these are possibilities, not facts about people or mandatory preferences. Respect explicit colors, garment types, exclusions and context. Do not invent exclusions, weather, events or personal preferences. Describe clothing, not venues or props. Do not repeat generic categories such as garments, footwear and accessories. If you cannot interpret the reference use an empty brief. Output the JSON instance, not the schema.",
+  "examples": [
+    {
+      "query": "I want a vintage bowling-alley look.",
+      "brief": "Relaxed menswear with retro color blocking, contrast trims and a boxy short-sleeve shirt."
+    },
+    {
+      "query": "I want a soft romantic look, but only blue shirts.",
+      "brief": "Blue shirts with soft drape, subtle texture and relaxed tailoring for a gentle, romantic feel."
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "parse-tech-office",
+      "text": "I want clothes for a tech-bro office.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-old-money-relaxed",
+      "text": "I want a relaxed old-money look.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-nordcore-urban",
+      "text": "I am looking for an urban nordcore look.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-clean-adult-streetwear-night",
+      "text": "I want clean, grown-up minimalist streetwear for a night out.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-finance-bro-after-work",
+      "text": "I want a finance-bro look for after work.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-startup-founder-sf",
+      "text": "I want to dress like a startup founder in San Francisco.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-creative-director",
+      "text": "I want a creative-director-at-an-agency look.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-japanese-minimalist-architect",
+      "text": "I want a minimalist Japanese architect look.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-adult-skater",
+      "text": "I want an adult skater look.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-quiet-luxury",
+      "text": "I want quiet luxury without looking pretentious.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-young-professor",
+      "text": "I want clothes for a young university lecturer.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-wine-bar-date",
+      "text": "I want an outfit for a date at a wine bar.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-copenhagen-sunday",
+      "text": "I want an outfit for a Sunday in Copenhagen.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-discreet-techwear",
+      "text": "I want understated techwear for everyday use.",
+      "split": "development"
+    }
+  ],
+  "protocol": {
+    "comparison": "4B versus existing r6 2B outputs on fourteen development queries; identical prompt, examples, decoding and dtype. Only checkpoint changes.",
+    "test_policy": "Development comparison only. R6 fresh_holdout outputs are spent and excluded. A future candidate needs fresh tests.",
+    "human_criteria": {
+      "minimum_fidelity": 2,
+      "minimum_usefulness": 2,
+      "minimum_useful_share": 0.8,
+      "maximum_explicit_constraint_violations": 0,
+      "maximum_nonwearable_cues": 0
+    },
+    "decision": "Human approval only permits a controlled original-versus-expanded retrieval experiment, never automatic baseline replacement.",
+    "limitations": [
+      "Small culturally subjective development study, not held-out evaluation.",
+      "More model parameters do not guarantee cultural relevance.",
+      "No retrieval measurement and no simultaneous encoder load."
+    ],
+    "memory_policy": "Require at least 13 GiB reclaimable memory before model loading; stop at the human gate otherwise. Threshold is a conservative operational guard, not a guaranteed peak-memory bound."
+  },
+  "minimum_available_memory_gib": 13
+}

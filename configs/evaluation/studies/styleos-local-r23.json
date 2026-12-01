@@ -1,0 +1,20 @@
+{
+  "branches": [
+    {"id":"gilet","types":["Jacket"],"es":"Chaleco acolchado para exterior, con cremallera frontal y cuello alto.","en":"Padded sleeveless gilet with a front zipper and a stand collar.","cue":"Chaleco acolchado, sin mangas y con cremallera frontal."},
+    {"id":"cardigan","types":["Cardigan"],"es":"Cárdigan de punto fino con cremallera frontal completa.","en":"Fine-knit cardigan with a full-length front zipper.","cue":"Cárdigan de punto con cierre completo de cremallera."},
+    {"id":"overshirt","types":["Shirt"],"es":"Sobrecamisa acolchada con cremallera frontal para entretiempo.","en":"Padded overshirt with a front zipper for mild weather.","cue":"Sobrecamisa acolchada y cremallera frontal."},
+    {"id":"tapered","types":["Trousers"],"es":"Pantalón de sarga de tiro alto y pernera estrecha.","en":"High-rise twill trousers with a slim leg.","cue":"Pantalón de pernera estrecha."},
+    {"id":"sleeveless","types":["Top"],"es":"Camiseta deportiva sin mangas con cuello redondo.","en":"Sleeveless sports T-shirt with a crew neck.","cue":"Camiseta deportiva sin mangas."},
+    {"id":"loafers","types":["Flat shoes"],"es":"Mocasines negros con pala lisa y suela fina.","en":"Black loafers with a plain upper and a slim sole.","cue":"Mocasín negro con suela fina."},
+    {"id":"component","types":["Jacket"],"es":"Cazadora de lona con bolsillos con cremallera y botones frontales.","en":"Canvas jacket with zip pockets and buttons down the front.","cue":"Botones delante, cremallera solamente en los bolsillos."},
+    {"id":"negated","types":["Jacket"],"es":"Cazadora vaquera sin acolchado, de corte recto.","en":"Straight-cut denim jacket without padding.","cue":"Chaqueta vaquera sin acolchado."},
+    {"id":"lining","types":["Coat"],"es":"Abrigo negro de lana con forro acolchado.","en":"Black wool coat with a padded lining.","cue":"El acolchado describe el forro, no el exterior."}
+  ],
+  "queries": [
+    {"id":"run-dmc","query":"Quiero vestir como Run-DMC.","cues":["Zapatillas blancas retro con contraste visible.","Cadena dorada gruesa o conjunto deportivo con franjas."],"forbid":[]},
+    {"id":"ivy","query":"Dame un estilo Ivy League relajado para ir a trabajar, sin corbata.","cues":["Oxford, polo o punto de aire universitario.","Chino, mocasín o americana informal."],"forbid":["corbata"]},
+    {"id":"techbro","query":"Ideas para vestir de techbro en una oficina informal.","cues":["Chaleco técnico o jersey informal con cremallera.","Chinos, zapatillas discretas o mochila de portátil."],"forbid":[]},
+    {"id":"artist","query":"Algo de estilo artista de estudio para dar un taller, con capas fáciles de quitar.","cues":["Capa informal tipo sobrecamisa o chaqueta de trabajo.","Pantalón práctico o calzado cerrado informal."],"forbid":[]},
+    {"id":"evening","query":"Voy a cenar y luego a caminar por la ciudad. Quiero una capa ligera y nada de zapatos abiertos.","cues":["Capa exterior ligera o punto fácil de quitar.","Calzado cerrado apto para caminar."],"forbid":["zapatos abiertos"]}
+  ]
+}

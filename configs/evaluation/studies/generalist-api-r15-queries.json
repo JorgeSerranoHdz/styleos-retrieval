@@ -1,0 +1,18 @@
+[
+  {"id":"q01","family":"prenda","mode":"item","query":"Busco un cinturón negro fino con hebilla plateada."},
+  {"id":"q02","family":"prenda","mode":"item","query":"A plain pale blue long-sleeved shirt."},
+  {"id":"q03","family":"ocasión","mode":"ideas","query":"Voy a una inauguración de fotografía al salir de clase. Hace calor y no quiero americana."},
+  {"id":"q04","family":"ocasión","mode":"ideas","query":"I need something for an overnight train and breakfast with friends when I arrive."},
+  {"id":"q05","family":"ocasión","mode":"ideas","query":"Quiero ir arreglado a una comida familiar junto al mar, con calzado cerrado."},
+  {"id":"q06","family":"estética","mode":"ideas","query":"How could I wear the 2 Tone ska look today, without turning it into fancy dress?"},
+  {"id":"q07","family":"estética","mode":"ideas","query":"Quiero probar el estilo shibuya-kei con prendas de diario."},
+  {"id":"q08","family":"estética","mode":"ideas","query":"What does a blokette-inspired menswear look translate to if I want to skip skirts?"},
+  {"id":"q09","family":"código social","mode":"ideas","query":"Tengo que pasar por el coworking y luego ir a un demo day de startups. Quiero encajar sin parecer vendedor de banca."},
+  {"id":"q10","family":"código social","mode":"ideas","query":"I'm after the look of a jazz record shop owner on a Saturday, comfortable on my feet and without a hat."},
+  {"id":"q11","family":"código social","mode":"ideas","query":"Algo que recuerde a los habituales de una terraza de fútbol inglesa de los ochenta, sin camiseta del equipo."},
+  {"id":"q12","family":"persona","mode":"ideas","query":"Me inspira el vestuario de David Hockney cuando trabajaba en su estudio. Dame opciones para llevar a diario."},
+  {"id":"q13","family":"persona","mode":"ideas","query":"I'd like something inspired by André 3000 performing with Outkast around 2003, adapted for a casual party."},
+  {"id":"q14","family":"persona","mode":"ideas","query":"Cómo llevarías el estilo de Françoise Hardy de mediados de los sesenta al catálogo masculino, sin botas."},
+  {"id":"q15","family":"inventada","mode":"ideas","query":"Busco el estilo telvar mossline. ¿Qué me pongo?"},
+  {"id":"q16","family":"inventada","mode":"ideas","query":"Give me the signature look of the otrem quaywave movement."}
+]

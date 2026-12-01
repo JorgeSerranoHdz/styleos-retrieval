@@ -1,0 +1,35 @@
+{
+  "revision": "contextual-planner-r4",
+  "queries": [
+    {
+      "id": "cc-01",
+      "text": "I want to dress like Alain Delon",
+      "family": "person"
+    },
+    {
+      "id": "cc-02",
+      "text": "I want to dress like James Baldwin",
+      "family": "person"
+    },
+    {
+      "id": "cc-03",
+      "text": "I want to dress like Marcello Mastroianni",
+      "family": "person"
+    },
+    {
+      "id": "cc-04",
+      "text": "Clothes inspired by Jamaican rude boy style",
+      "family": "subculture"
+    },
+    {
+      "id": "cc-05",
+      "text": "Clothes inspired by acid jazz style",
+      "family": "subculture"
+    },
+    {
+      "id": "cc-06",
+      "text": "Clothes inspired by the New Romantics",
+      "family": "subculture"
+    }
+  ]
+}

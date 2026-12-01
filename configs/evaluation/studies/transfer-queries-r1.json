@@ -1,0 +1,15 @@
+{
+  "id": "general-retrieval-transfer-r1",
+  "language": "en",
+  "scope": "Prospective comparison on the approved H&M Menswear catalogue. No outputs inspected.",
+  "queries": [
+    {"id": "transfer-01", "family": "aesthetic", "text": "I like old-school Ivy League style, but I want to wear it off campus."},
+    {"id": "transfer-02", "family": "aesthetic", "text": "I want a modern workwear look inspired by an artist's studio."},
+    {"id": "transfer-03", "family": "occasion", "text": "What could I wear to host friends for a relaxed winter lunch at home?"},
+    {"id": "transfer-04", "family": "occasion", "text": "I need something understated for a classical music recital."},
+    {"id": "transfer-05", "family": "literal", "text": "Show me dark green corduroy trousers."},
+    {"id": "transfer-06", "family": "literal", "text": "I am looking for a striped long-sleeve T-shirt."},
+    {"id": "transfer-07", "family": "mixed", "text": "I cycle to the office and want something presentable when I arrive, even on a drizzly day."},
+    {"id": "transfer-08", "family": "mixed", "text": "I want to wear a soft pastel colour to an evening gallery opening without looking too dressy."}
+  ]
+}

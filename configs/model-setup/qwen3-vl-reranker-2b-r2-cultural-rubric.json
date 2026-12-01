@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "config_id": "qwen3-vl-reranker-2b-r2-cultural-rubric",
+  "state": "frozen",
+  "revision": "r2",
+  "model_id": "Qwen/Qwen3-VL-Reranker-2B",
+  "model_revision": "c0dd8f4ba6ccf559b764ef7b8cc088d954e5c9fe",
+  "checkpoint_cache_dir": "models/huggingface",
+  "adapter": "qwen3_vl_official_local",
+  "device": "mps",
+  "dtype": "bfloat16",
+  "local_files_only": true,
+  "visual_token_budget": 256,
+  "max_sequence_length": 10240,
+  "batch_size": 1,
+  "smoke_pair_count": 8,
+  "maximum_smoke_seconds": 600,
+  "max_process_memory_gib": 16.0,
+  "instruction": "Rank menswear products by the user's intended occasion, aesthetic and formality. A product that contradicts an explicit occasion or desired formality is not relevant, even if its colour, generic elegance or isolated visual details match.",
+  "dependency_versions": {
+    "huggingface-hub": "0.36.2",
+    "numpy": "2.5.2",
+    "pillow": "12.3.0",
+    "qwen-vl-utils": "0.0.14",
+    "torch": "2.8.0",
+    "torchvision": "0.23.0",
+    "transformers": "4.57.3"
+  },
+  "content_checksum": "sha256:6dbbcd5155d7c179f01dac270839dbbea71c8757039e177825873ebb5e74c875"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1",
+  "config_id": "qwen3-vl-resolution-quality-pilot-correction-r1",
+  "state": "frozen",
+  "content_checksum": "sha256:c4843e6f236431716f900a1f0e05154cc4225e3131933fb765d8a1a52a1ae824",
+  "revision": "r1",
+  "pilot_config_path": "configs/model-setup/qwen3-vl-resolution-quality-pilot-r1.json",
+  "pilot_config_id": "qwen3-vl-resolution-quality-pilot-r1",
+  "pilot_config_checksum": "sha256:2bd714c5d3cf1f3acb09d17ea2fc5dc612857259771a247a8e5226781cd3056c",
+  "admission_policy_id": "hm-menswear-retrieval-admission-r1",
+  "admission_policy_checksum": "sha256:043bfcd100cec73364e0905c3f61244e860460ac693217bb0538e6e4e64e0ef6",
+  "retrieval_admitted_set_path": "data/derived/hm-menswear/catalog-r1/retrieval-product-set.json",
+  "source_output_dir": "data/derived/evaluation/visual-resolution-quality-pilot-r1",
+  "output_dir": "data/derived/evaluation/visual-resolution-quality-pilot-correction-r1"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1",
+  "config_id": "bonsai2-query-expansion-retrieval-r1",
+  "state": "frozen",
+  "content_checksum": "sha256:a2f2f1416387ea31de22d21479880258a06fa2b7354a32e2528bbcc0b53601c1",
+  "purpose": "Development-only diagnostic: compare the original query with the exact r13 original-plus-brief text against the completed full H&M Menswear catalogue. This is not a baseline-selection or held-out evaluation.",
+  "expansion_config_path": "configs/evaluation/bonsai2-query-expansion-r13.json",
+  "expansion_config_checksum": "sha256:44d8a11d2c345f1c00530cc0f48351997bb6572007c2a7084784561bdae59635",
+  "expansion_results_path": "data/derived/evaluation/bonsai2-query-expansion-r13/official/results.json",
+  "product_job_config_path": "configs/model-setup/qwen3-vl-full-catalog-embeddings-r2.json",
+  "product_job_config_checksum": "sha256:5dcdbe3935af8c4454798e245ab0b560253cff00ae35202b9b96518f0e63a3f0",
+  "encoder_config_path": "configs/model-setup/qwen3-vl-embedding-2b-r3.json",
+  "encoder_config_checksum": "sha256:49d4dfe6758e13375fb4cf0e8a0fb871d61f14ef9ae09f802c1a6fdae19a2d0d",
+  "output_dir": "data/derived/evaluation/bonsai2-query-expansion-retrieval-r1",
+  "variants": ["original", "expanded_r13"],
+  "systems": ["text_only", "image_only", "weighted_rrf_alpha_0_80"],
+  "image_weight": 0.8,
+  "rrf_constant": 60,
+  "top_k": 10,
+  "protocol": {
+    "split": "development",
+    "comparison": "Each r13 query receives two Qwen query vectors: its unchanged original text and its exact source-bound original-plus-r13-brief text. Each vector is ranked over the same frozen completed product matrices.",
+    "default_inspection_system": "text_only",
+    "default_reason": "Text-only was the strongest endpoint in the previously completed held-out fusion test. The image and historical RRF 80/20 views remain diagnostic only.",
+    "evidence_limit": "This page is qualitative inspection evidence. It does not collect blinded relevance labels, calculate metrics, select alpha, or approve the expander for the interactive request path."
+  }
+}

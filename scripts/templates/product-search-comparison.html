@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Búsqueda cultural · comparación</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#242521;background:#f5f4ef}body{max-width:1220px;margin:30px auto;padding:0 20px}h1{font-size:30px;margin-bottom:10px}p{line-height:1.5}.controls{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}label{display:grid;gap:6px}select,button,textarea{font:inherit;padding:10px;border:1px solid #bbb;border-radius:7px;background:white}select{max-width:90vw}button{cursor:pointer}h2{font-size:19px;font-weight:600;margin:30px 0 12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:white;border-radius:12px;padding:14px}.card img{width:100%;height:240px;object-fit:contain}.name{font-size:15px}small{color:#555;line-height:1.4}#interpretation{padding:16px;background:#e9eee7;border-radius:10px}details{margin:14px 0}summary{cursor:pointer}.review{border-top:1px solid #ccc;margin-top:32px;padding-top:18px}textarea{display:block;box-sizing:border-box;width:100%;min-height:75px;margin:12px 0}#status{margin-left:12px;color:#475844}@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card img{height:180px}}
+</style></head><body>
+<h1>Búsqueda cultural: resultados de las pruebas</h1>
+<p>Las consultas originales se mantienen. Puedes comparar el ranking global con búsquedas de productos alternativos. Las variantes personales usan un resumen explícito de tus comentarios anteriores. Son pruebas de desarrollo; todavía no hay una mejora validada por ti.</p>
+<div class="controls"><label>Consulta<select id="query"></select></label><label>Sistema<select id="system"></select></label></div>
+<p id="method"></p><details><summary>Contexto personal utilizado</summary><p id="context"></p></details>
+<p id="interpretation"></p><main id="results"></main>
+<section class="review"><h2>Valoración opcional de esta lista</h2><p>Una valoración por consulta y sistema. No necesitas puntuar cada prenda.</p>
+<select id="verdict"><option value="">Sin valorar</option><option value="useful">Es una selección útil</option><option value="partial">Mejora, pero aún falla</option><option value="poor">No representa lo que busco</option></select>
+<textarea id="comment" placeholder="Qué encaja o qué sigue fallando"></textarea><button id="export">Exportar valoraciones</button><span id="status"></span></section>
+<script>
+const DATA=__DATA__;
+const $=id=>document.getElementById(id);
+const key='styleos-product-search-review:'+DATA.checksum;
+let ratings={};try{ratings=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){$('status').textContent='No se pudo leer el guardado local.'}
+for(const q of DATA.queries){const o=document.createElement('option');o.value=q.query_id;o.textContent=q.query;$('query').append(o)}
+for(const s of DATA.systems){const o=document.createElement('option');o.value=s.id;o.textContent=s.label;$('system').append(o)}
+$('system').value=DATA.default_system;
+function ratingKey(){return $('query').value+'::'+$('system').value}
+function draw(){
+ const q=DATA.queries.find(q=>q.query_id===$('query').value);const system=DATA.systems.find(s=>s.id===$('system').value);const r=q.results[system.id];
+ $('method').textContent=system.description;$('context').textContent=system.context||'Sin contexto personal.';
+ $('interpretation').textContent=r?.interpretation||'Ranking directo de la consulta original; no se genera una interpretación.';
+ $('results').replaceChildren();
+ if(!r){$('results').textContent='Esta variante no produjo resultados válidos para la consulta.';return}
+ for(const search of r.searches){const section=document.createElement('section');const h=document.createElement('h2');h.textContent=search.description;section.append(h);const grid=document.createElement('div');grid.className='grid';
+  for(const x of search.items){const card=document.createElement('article');card.className='card';const img=document.createElement('img');img.src=x.image;img.alt=x.name;img.loading='lazy';card.append(img);const p=document.createElement('p');p.className='name';p.textContent=x.name+(x.color?' · '+x.color:'');card.append(p);const detail=document.createElement('details');const sum=document.createElement('summary');sum.textContent='Descripción del catálogo';detail.append(sum);const text=document.createElement('small');text.textContent=(x.description||'')+' · '+x.type+' · '+x.id;detail.append(text);card.append(detail);grid.append(card)}
+  section.append(grid);$('results').append(section)
+ }
+ const existing=ratings[ratingKey()]||{};$('verdict').value=existing.verdict||'';$('comment').value=existing.comment||'';$('status').textContent='';
+}
+function save(){const query=DATA.queries.find(q=>q.query_id===$('query').value);ratings[ratingKey()]={query_id:query.query_id,query:query.query,system_id:$('system').value,verdict:$('verdict').value,comment:$('comment').value,source_checksum:DATA.checksum,reviewer:'owner',updated_at:new Date().toISOString()};try{localStorage.setItem(key,JSON.stringify(ratings));$('status').textContent='Guardado en este navegador.'}catch(e){$('status').textContent='No se pudo guardar; exporta antes de cerrar.'}}
+$('query').onchange=draw;$('system').onchange=draw;$('verdict').onchange=save;$('comment').oninput=save;
+$('export').onclick=()=>{const rows=Object.values(ratings).filter(r=>r.verdict||r.comment);if(!rows.length){$('status').textContent='Todavía no hay valoraciones.';return}const blob=new Blob([rows.map(r=>JSON.stringify(r)).join('\n')+'\n'],{type:'application/x-ndjson'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='cultural-product-search-review.jsonl';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+draw();
+</script></body></html>

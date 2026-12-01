@@ -1,0 +1,10 @@
+[
+  {"id":"washed-overshirt","kind":"Shirt","text":"Dark blue denim overshirt with flap pockets and a washed finish.","cue":"Sobrecamisa vaquera azul oscura con bolsillos."},
+  {"id":"brown-overshirt","kind":"Shirt","text":"Brown cotton overshirt in a relaxed fit.","cue":"Sobrecamisa marrón de algodón cómoda."},
+  {"id":"wool-overshirt","kind":"Jacket","text":"Charcoal wool shirt jacket with a neat pointed collar.","cue":"Sobrecamisa de lana color carbón."},
+  {"id":"black-office","kind":"Trousers","text":"Black relaxed-fit straight-leg cotton trousers for a casual office.","cue":"Pantalón de algodón negro relajado y de pernera recta."},
+  {"id":"stone-wide","kind":"Trousers","text":"Beige loose-fit straight-leg cotton trousers, clean enough for dinner.","cue":"Pantalón beige de algodón y pernera holgada recta."},
+  {"id":"light-jeans","kind":"Trousers","text":"Men's light blue cotton jeans in a relaxed fit with straight legs.","cue":"Vaquero azul claro de algodón, holgado y recto."},
+  {"id":"taper","kind":"Trousers","text":"Dark navy tapered chinos in cotton with a relaxed fit at the thigh.","cue":"Chino que se estrecha en el tobillo.","control":true},
+  {"id":"linen-shirt","kind":"Shirt","text":"White linen shirt, for layering under a wool overshirt.","cue":"Camisa blanca de lino.","control":true}
+]

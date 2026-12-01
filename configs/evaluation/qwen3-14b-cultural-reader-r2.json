@@ -1,0 +1,10 @@
+{
+  "model_id": "Qwen/Qwen3-14B-GGUF",
+  "revision": "530227a7d994db8eca5ab5ced2fb692b614357fd",
+  "model_path": "models/cultural-reader/Qwen3-14B-Q4_K_M.gguf",
+  "model_bytes": 9001752960,
+  "model_sha256": "sha256:500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+  "binary_path": "runtime/bonsai-query-parser/bin/llama-server",
+  "binary_sha256": "sha256:1ad69ebaada923760c52c1dc50daf198a22c2adb4a9dcccd25779fa7079f353b",
+  "minimum_available_gib": 11.5
+}

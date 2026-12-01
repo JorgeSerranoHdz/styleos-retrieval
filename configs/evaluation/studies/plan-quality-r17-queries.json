@@ -1,0 +1,10 @@
+[
+  {"id":"p01","family":"event","query":"Quiero recrear el look de Audrey Hepburn en el baile del café de Funny Face (1957) con prendas de hombre."},
+  {"id":"p02","family":"event","query":"Give me the clothes Michael Jordan wore in the 1988 NBA Slam Dunk Contest, adapted for everyday wear."},
+  {"id":"p03","family":"person","query":"¿Cómo vestir como Fran Lebowitz un día normal? Sin tacones ni bolsos."},
+  {"id":"p04","family":"subculture","query":"Quiero adaptar la estética de los zazous del París de los cuarenta a ropa que pueda llevar hoy."},
+  {"id":"p05","family":"subculture","query":"What would a British Ton-Up Boy have worn around the Ace Cafe in the late 1950s? Keep it wearable."},
+  {"id":"p06","family":"occasion","query":"Tengo una comida de trabajo en una terraza con viento. Voy en bici. Quiero capas ligeras y no quiero americana."},
+  {"id":"p07","family":"occasion","query":"I am doing a gallery install and then meeting friends for drinks. It is hot. I need closed shoes and pockets, and no shorts."},
+  {"id":"p08","family":"unknown","query":"¿Qué prendas definen el estilo silvane fretline? Quiero probarlo."}
+]

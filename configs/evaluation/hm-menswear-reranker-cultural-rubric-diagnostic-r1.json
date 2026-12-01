@@ -1,0 +1,34 @@
+{
+  "schema_version": "1",
+  "config_id": "hm-menswear-reranker-cultural-rubric-diagnostic-r1",
+  "state": "frozen",
+  "purpose": "spent cultural-probe diagnostic for a fixed generic reranker relevance rubric",
+  "source_test_config_path": "configs/evaluation/hm-menswear-reranker-cultural-heldout-r1.json",
+  "source_test_config_checksum": "sha256:de895b573a0feee1cd9ea5256c448eec3aeeaf069ca238538b1bcb96665cd495",
+  "source_pool_path": "data/derived/evaluation/hm-menswear-reranker-cultural-heldout-r1/judgment-pool.json",
+  "source_pool_checksum": "sha256:b5e82ce1b512742156d0b82b4bd8c983f646ad012ecd1ef532cb1c2e33c00794",
+  "product_job_config_path": "configs/model-setup/qwen3-vl-full-catalog-embeddings-r2.json",
+  "product_job_config_checksum": "sha256:5dcdbe3935af8c4454798e245ab0b560253cff00ae35202b9b96518f0e63a3f0",
+  "encoder_config_path": "configs/model-setup/qwen3-vl-embedding-2b-r3.json",
+  "encoder_config_checksum": "sha256:49d4dfe6758e13375fb4cf0e8a0fb871d61f14ef9ae09f802c1a6fdae19a2d0d",
+  "reranker_config_path": "configs/model-setup/qwen3-vl-reranker-2b-r2-cultural-rubric.json",
+  "reranker_config_checksum": "sha256:6dbbcd5155d7c179f01dac270839dbbea71c8757039e177825873ebb5e74c875",
+  "query_instruction": "Retrieve fashion products relevant to the user's request.",
+  "queries": [
+    {
+      "query_id": "diagnostic-dark-rave-raw",
+      "text": "Quiero un look para una fiesta de techno oscuro en un club.",
+      "reuse_prior_judgments": false
+    },
+    {
+      "query_id": "test-first-date-confident",
+      "text": "Quiero un look para una primera cita nocturna en un bar cuidado: atractivo, elegante sin parecer formal y con una actitud desenfadada.",
+      "reuse_prior_judgments": true
+    }
+  ],
+  "text_candidate_count": 50,
+  "image_candidate_count": 50,
+  "top_k": 10,
+  "output_dir": "data/derived/evaluation/hm-menswear-reranker-cultural-rubric-diagnostic-r1",
+  "content_checksum": "sha256:ad695c977a994dc7d0b78b75a8bf40aea5b3c803d9cb076c62e934c98319572e"
+}

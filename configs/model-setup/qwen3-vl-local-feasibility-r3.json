@@ -1,0 +1,22 @@
+{
+  "schema_version": "1",
+  "config_id": "qwen3-vl-local-feasibility-r3",
+  "state": "frozen",
+  "content_checksum": "sha256:8e239c4fdf487594e40191dddb74e2bc876c406e98140719c46153759ac8ff61",
+  "revision": "r3",
+  "encoder_config_id": "qwen3-vl-embedding-2b-r3",
+  "encoder_config_checksum": "sha256:49d4dfe6758e13375fb4cf0e8a0fb871d61f14ef9ae09f802c1a6fdae19a2d0d",
+  "image_count": 24,
+  "text_count": 24,
+  "query_count": 12,
+  "batch_candidates": [1, 2, 4, 8],
+  "warmup_runs": 1,
+  "measured_repetitions": 2,
+  "max_process_memory_gib": 20.0,
+  "minimum_repeat_cosine": 0.999,
+  "maximum_catalog_hours": 8.0,
+  "visual_token_candidates": [256, 512, 768],
+  "mps_memory_fraction": 0.75,
+  "minimum_mps_headroom_fraction": 0.3,
+  "candidate_timeout_seconds": 900
+}

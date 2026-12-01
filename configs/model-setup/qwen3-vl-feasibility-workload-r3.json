@@ -1,0 +1,38 @@
+{
+  "schema_version": "1",
+  "config_id": "qwen3-vl-feasibility-workload-r3",
+  "state": "frozen",
+  "content_checksum": "sha256:0fa163b35aa8d72551052dcbde0279d9c764237270bc98e9062aeae9aa015d9b",
+  "revision": "r3",
+  "feasibility_config_id": "qwen3-vl-local-feasibility-r3",
+  "feasibility_config_checksum": "sha256:8e239c4fdf487594e40191dddb74e2bc876c406e98140719c46153759ac8ff61",
+  "catalog_path": "data/derived/hm-menswear/catalog-r1/catalog.jsonl",
+  "eligible_set_path": "data/derived/hm-menswear/catalog-r1/eligible-product-set.json",
+  "metadata_documents_path": "data/derived/hm-menswear/catalog-r1/metadata-documents.jsonl",
+  "image_outcomes_path": "data/derived/hm-menswear/catalog-r1/image-acquisition-r1.json",
+  "image_dir": "data/raw/hm-menswear/catalog-r1/images",
+  "output_dir": "data/derived/feasibility/qwen3-vl-local-feasibility-r3",
+  "product_groups": {
+    "upper_body": "Garment Upper body",
+    "lower_body": "Garment Lower body",
+    "accessories": "Accessories",
+    "footwear": "Shoes",
+    "underwear": "Underwear",
+    "swimwear": "Swimwear"
+  },
+  "examples_per_group": 4,
+  "queries": [
+    "men's outfit for a techno festival: black, edgy and functional",
+    "men's smart-casual outfit for a beach date at night: light linen and blue tones",
+    "men's tech-bro office outfit: neutral quarter zip, polo or smart trousers",
+    "men's minimalist all-black evening outfit",
+    "men's relaxed weekend outfit: clean sneakers and casual layers",
+    "men's summer city outfit: breathable shirt and tailored shorts",
+    "men's streetwear look: overshirt, graphic details and sneakers",
+    "men's night-out outfit: dark fitted pieces and statement accessories",
+    "men's sport-inspired casual outfit: functional layers and trainers",
+    "men's formal summer event: light tones and polished footwear",
+    "men's winter city outfit: knitwear, outerwear and boots",
+    "men's casual date outfit: understated colours and modern fit"
+  ]
+}

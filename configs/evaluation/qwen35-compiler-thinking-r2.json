@@ -1,0 +1,13 @@
+{
+  "profile_id": "qwen35-compiler-published-thinking-bounded-r2",
+  "context_tokens": 6144,
+  "max_tokens": 2048,
+  "reasoning_budget": 1024,
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "presence_penalty": 1.5,
+  "seed": 42,
+  "request_timeout_seconds": 120.0,
+  "minimum_available_gib": 12.75
+}

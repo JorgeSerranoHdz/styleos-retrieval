@@ -1,0 +1,35 @@
+{
+  "revision": "open-cultural-transfer-r2",
+  "queries": [
+    {
+      "id": "cg-01",
+      "text": "I want to dress like David Hockney",
+      "family": "person"
+    },
+    {
+      "id": "cg-02",
+      "text": "I want to dress like Miles Davis",
+      "family": "person"
+    },
+    {
+      "id": "cg-03",
+      "text": "Clothes inspired by suedehead style",
+      "family": "subculture"
+    },
+    {
+      "id": "cg-04",
+      "text": "Clothes inspired by beatnik style",
+      "family": "subculture"
+    },
+    {
+      "id": "cg-05",
+      "text": "A dark green zip-up hoodie",
+      "family": "literal"
+    },
+    {
+      "id": "cg-06",
+      "text": "Something comfortable for a long train journey",
+      "family": "occasion"
+    }
+  ]
+}

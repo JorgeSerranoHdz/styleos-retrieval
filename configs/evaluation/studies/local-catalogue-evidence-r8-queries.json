@@ -1,0 +1,14 @@
+[
+  {"id":"s1","mode":"ideas","query":"Quiero un look blokecore."},
+  {"id":"s2","mode":"ideas","query":"I'd like a cabincore look."},
+  {"id":"s3","mode":"ideas","query":"Quiero vestir con estética greaser."},
+  {"id":"s4","mode":"ideas","query":"Indie sleaze style"},
+  {"id":"s5","mode":"ideas","query":"Un look cybergoth"},
+  {"id":"s6","mode":"ideas","query":"Twee look"},
+  {"id":"s7","mode":"ideas","query":"Quiero ropa de estilo soft grunge."},
+  {"id":"s8","mode":"ideas","query":"Give me a light academia look."},
+  {"id":"c1","mode":"item","query":"Una camiseta para un look blokecore."},
+  {"id":"c2","mode":"ideas","query":"Un look greaser sin cuero."},
+  {"id":"c3","mode":"ideas","query":"How Mick Jagger dressed offstage in 1973"},
+  {"id":"c4","mode":"ideas","query":"Algo cómodo para viajar en tren."}
+]

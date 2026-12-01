@@ -1,0 +1,35 @@
+{
+  "schema_version": "1",
+  "config_id": "qwen3-vl-embedding-2b-r3",
+  "state": "frozen",
+  "content_checksum": "sha256:49d4dfe6758e13375fb4cf0e8a0fb871d61f14ef9ae09f802c1a6fdae19a2d0d",
+  "revision": "r3",
+  "model_id": "Qwen/Qwen3-VL-Embedding-2B",
+  "model_revision": "9f2f7e710d6d81056aa5c0a4f04764fec6bb7bda",
+  "checkpoint_cache_dir": "models/huggingface",
+  "adapter": "qwen3_vl_official_local",
+  "device": "mps",
+  "dtype": "bfloat16",
+  "output_dimension": 2048,
+  "normalize_l2": true,
+  "local_files_only": true,
+  "min_pixels": 4096,
+  "max_pixels": 786432,
+  "allowed_visual_token_budgets": [256, 512, 768],
+  "prompts": {
+    "query": "Retrieve fashion products relevant to the user's request.",
+    "product_text": "Represent this fashion product for retrieval.",
+    "product_image": "Represent this fashion product image for retrieval."
+  },
+  "dependency_versions": {
+    "huggingface-hub": "0.36.2",
+    "numpy": "2.5.2",
+    "pillow": "12.3.0",
+    "psutil": "7.2.2",
+    "qwen-vl-utils": "0.0.14",
+    "sentence-transformers": "5.4.0",
+    "torch": "2.8.0",
+    "torchvision": "0.23.0",
+    "transformers": "4.57.3"
+  }
+}

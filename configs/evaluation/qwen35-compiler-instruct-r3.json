@@ -1,0 +1,13 @@
+{
+  "profile_id": "qwen35-compiler-instruct-r3-memory-guard",
+  "context_tokens": 4096,
+  "max_tokens": 1000,
+  "reasoning_budget": 0,
+  "temperature": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "presence_penalty": 1.5,
+  "seed": 42,
+  "request_timeout_seconds": 80.0,
+  "minimum_available_gib": 12.0
+}

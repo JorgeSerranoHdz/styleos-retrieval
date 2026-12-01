@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StyleOS · Comparación de perfiles</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#24231e;font:16px/1.45 system-ui,sans-serif}main{max-width:1360px;margin:auto;padding:28px}h1,h2,p{margin:0 0 .65em}h1{font:500 clamp(2rem,4vw,3.4rem)/1.05 Georgia,serif}h2{font:500 1.5rem Georgia,serif}label{display:block;font-weight:650}select{max-width:100%;font:inherit;padding:.55em;border:1px solid #666;background:white;margin:.3em 0 1em}#feeds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}section{min-width:0;border-top:2px solid #746b59;padding-top:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}figure{margin:0;background:#fff;padding:5px}img{display:block;width:100%;height:clamp(100px,15vw,185px);object-fit:contain}figcaption{font-size:.82rem;padding:4px;overflow-wrap:anywhere}.seedgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:6px}.seedgrid img{height:95px}details{margin-bottom:1.25rem}summary{cursor:pointer}h3{font-size:1rem} @media(max-width:720px){main{padding:12px}#feeds{gap:6px}.grid{grid-template-columns:1fr}h2{font-size:1rem}figcaption{font-size:.72rem}}
+</style>
+<main><h1>Una consulta, dos preferencias</h1>
+<p>Rankings de desarrollo sobre 11.678 artículos elegibles. El perfil aporta un 25 % del score en las dos columnas personalizadas. Los ejemplos de preferencia son simulados.</p>
+<label for="query">Consulta original</label><select id="query"></select>
+<details><summary>Ver los artículos usados como «me gusta» y «no me gusta»</summary><div id="seeds"></div></details>
+<div id="feeds"></div></main>
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>
+const {queries,feeds,seeds,items}=JSON.parse(document.getElementById('data').textContent);
+const labels={baseline:'Sin perfil',black:'Preferencia por negro',white:'Preferencia por blanco y crudo'};
+const select=document.getElementById('query');
+function elem(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;}
+function grid(ids,cls){const el=elem('div');el.className=cls;for(const id of ids){const [name,color,photo]=items[id],card=elem('figure'),img=elem('img');img.src='data:image/jpeg;base64,'+photo;img.alt=name+' · '+color;card.append(img,elem('figcaption',name+' · '+color));el.append(card)}return el;}
+for(const [id,q] of Object.entries(queries)){const opt=elem('option',q);opt.value=id;select.append(opt)}
+for(const [key,p] of Object.entries(seeds)){const box=elem('section');box.append(elem('h2',labels[key]),elem('h3','Me gusta'),grid(p.liked,'seedgrid'),elem('h3','No me gusta'),grid(p.disliked,'seedgrid'));document.getElementById('seeds').append(box)}
+function show(){const root=document.getElementById('feeds');root.replaceChildren();for(const key of ['baseline','black','white']){const box=elem('section');box.append(elem('h2',labels[key]),grid(feeds[select.value][key],'grid'));root.append(box)}}
+select.value='dev-long-trip';select.addEventListener('change',show);show();
+</script></html>

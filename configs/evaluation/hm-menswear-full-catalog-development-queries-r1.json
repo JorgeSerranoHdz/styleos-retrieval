@@ -1,0 +1,96 @@
+{
+  "schema_version": "1",
+  "config_id": "hm-menswear-full-catalog-development-queries-r1",
+  "state": "frozen",
+  "content_checksum": "sha256:87197edf9803bb48335b855cf062cfc8188e980c60ead3616024c4832e4a6ee8",
+  "revision": "r1",
+  "encoder_config_id": "qwen3-vl-embedding-2b-r3",
+  "encoder_config_checksum": "sha256:49d4dfe6758e13375fb4cf0e8a0fb871d61f14ef9ae09f802c1a6fdae19a2d0d",
+  "source_pilot_config_path": "configs/evaluation/hm-menswear-text-retrieval-pilot-r1.json",
+  "source_pilot_config_checksum": "sha256:a91cb526977658a3f562eddad459481b23c2f039c2d77b4c00d77e3155edb607",
+  "source_matrix_manifest_path": "data/derived/evaluation/hm-menswear-text-retrieval-pilot-r1/matrices/queries.json",
+  "source_matrix_manifest_checksum": "sha256:31721af4181fe3e1ada1797342ccf3bd7a131351ece83c4f427991b02bc4b17d",
+  "output_dir": "data/derived/evaluation/hm-menswear-full-catalog-fusion-r2/development-queries-r1",
+  "queries": [
+    {
+      "query_id": "judged-office-casual",
+      "text": "Ropa de hombre sencilla y actual para una oficina informal.",
+      "source": "reuse"
+    },
+    {
+      "query_id": "judged-summer-dinner",
+      "text": "Prendas ligeras de hombre para cenar con amigos una noche de verano.",
+      "source": "reuse"
+    },
+    {
+      "query_id": "judged-weekend-city",
+      "text": "Un look urbano, cómodo y moderno para un fin de semana en la ciudad.",
+      "source": "reuse"
+    },
+    {
+      "query_id": "judged-minimal-black",
+      "text": "Ropa minimalista de hombre en negro para salir por la noche.",
+      "source": "reuse"
+    },
+    {
+      "query_id": "judged-smart-layering",
+      "text": "Capas limpias y versátiles para un día de entretiempo.",
+      "source": "reuse"
+    },
+    {
+      "query_id": "judged-winter-practical",
+      "text": "Ropa cálida y práctica de hombre para invierno en la ciudad.",
+      "source": "reuse"
+    },
+    {
+      "query_id": "judged-casual-sport",
+      "text": "Ropa deportiva casual para caminar y hacer recados.",
+      "source": "reuse"
+    },
+    {
+      "query_id": "judged-beach-day",
+      "text": "Ropa de hombre para un día de playa y baño en verano.",
+      "source": "reuse"
+    },
+    {
+      "query_id": "dev-smart-sunday-lunch",
+      "text": "Prendas de hombre arregladas pero relajadas para una comida de domingo.",
+      "source": "generate"
+    },
+    {
+      "query_id": "dev-hot-day-office",
+      "text": "Ropa fresca y pulida para trabajar en una oficina durante un día caluroso.",
+      "source": "generate"
+    },
+    {
+      "query_id": "dev-long-trip",
+      "text": "Prendas cómodas y presentables para un viaje largo en tren o avión.",
+      "source": "generate"
+    },
+    {
+      "query_id": "dev-autumn-walk",
+      "text": "Ropa cómoda para pasear por la ciudad una tarde fresca de otoño.",
+      "source": "generate"
+    },
+    {
+      "query_id": "dev-light-neutrals",
+      "text": "Ropa masculina limpia y versátil en tonos neutros y claros.",
+      "source": "generate"
+    },
+    {
+      "query_id": "dev-night-concert",
+      "text": "Prendas oscuras y desenfadadas para ir a un concierto por la noche.",
+      "source": "generate"
+    },
+    {
+      "query_id": "dev-family-celebration",
+      "text": "Prendas elegantes sin llegar a traje formal para una celebración familiar de día.",
+      "source": "generate"
+    },
+    {
+      "query_id": "dev-university-day",
+      "text": "Ropa cómoda y actual para ir a clase y pasar todo el día fuera.",
+      "source": "generate"
+    }
+  ]
+}

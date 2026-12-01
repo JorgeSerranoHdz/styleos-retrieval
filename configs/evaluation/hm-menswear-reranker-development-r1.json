@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "config_id": "hm-menswear-reranker-development-r1",
+  "state": "frozen",
+  "revision": "r1",
+  "product_job_config_path": "configs/model-setup/qwen3-vl-full-catalog-embeddings-r2.json",
+  "product_job_config_checksum": "sha256:5dcdbe3935af8c4454798e245ab0b560253cff00ae35202b9b96518f0e63a3f0",
+  "development_query_config_path": "configs/evaluation/hm-menswear-full-catalog-development-queries-r2.json",
+  "development_query_config_checksum": "sha256:54370a64d479ef226c5e37a93082bb179e62eb11c1b5155fbb7cfce217d61189",
+  "reranker_config_path": "configs/model-setup/qwen3-vl-reranker-2b-r1.json",
+  "reranker_config_checksum": "sha256:be7de2e1ab7041aecd4083bf1e6af726ebe276270986c27709fd643a08743bd3",
+  "output_dir": "data/derived/evaluation/hm-menswear-reranker-development-r1",
+  "top_k": 10,
+  "human_ceiling": 400,
+  "candidate_conditions": [
+    {"condition_id": "text-100-image-0", "text_depth": 100, "image_depth": 0},
+    {"condition_id": "text-50-image-50", "text_depth": 50, "image_depth": 50},
+    {"condition_id": "text-0-image-100", "text_depth": 0, "image_depth": 100}
+  ],
+  "content_checksum": "sha256:3790cc7eba328fce210375edc9750fc9eec3e623c172cbf3a0385c4a586027cb"
+}

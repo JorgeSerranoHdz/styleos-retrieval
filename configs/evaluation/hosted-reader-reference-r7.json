@@ -1,0 +1,9 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "max_calls": 10,
+  "max_total_usd": 1.0,
+  "max_input_bytes": 16000,
+  "max_output_tokens": 2048,
+  "timeout_seconds": 90.0
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1",
+  "config_id": "hm-menswear-query-fusion-pilot-r1",
+  "state": "frozen",
+  "content_checksum": "sha256:8fbf65f328b1a1763fda1ef297fc13a5e411bbdad0849335ebaea8f67aa4387c",
+  "revision": "r1",
+  "source_pilot_config_id": "hm-menswear-text-retrieval-pilot-r1",
+  "source_pilot_config_checksum": "sha256:a91cb526977658a3f562eddad459481b23c2f039c2d77b4c00d77e3155edb607",
+  "input_dir": "data/derived/evaluation/hm-menswear-text-retrieval-pilot-r1",
+  "output_dir": "data/derived/evaluation/hm-menswear-query-fusion-pilot-r1",
+  "image_matrix_id": "product-image-256",
+  "text_matrix_id": "product-text",
+  "query_matrix_id": "queries",
+  "top_k": 10,
+  "auxiliary_top_k": 50,
+  "rrf_constant": 60
+}

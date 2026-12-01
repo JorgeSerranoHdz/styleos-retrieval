@@ -1,0 +1,37 @@
+[project]
+name = "styleos"
+version = "0.1.0"
+description = "Local-first personalized multimodal fashion retrieval research"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy==2.5.2",
+    "pillow>=12.3.0",
+    "pydantic==2.12.5",
+]
+
+[project.optional-dependencies]
+local-model = [
+    "huggingface-hub==0.36.2",
+    "psutil==7.2.2",
+    "qwen-vl-utils==0.0.14",
+    "sentence-transformers==5.4.0",
+    "torch==2.8.0",
+    "torchvision==0.23.0",
+    "transformers==4.57.3",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis==6.151.9",
+    "pyright>=1.1.411",
+    "pytest>=9.1.1",
+    "ruff>=0.16.3",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.pyright]
+include = ["src", "tests"]
+exclude = ["**/data", "**/models", "**/.venv", "**/.pytest_cache"]

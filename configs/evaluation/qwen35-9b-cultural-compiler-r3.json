@@ -1,0 +1,11 @@
+{
+  "model_id": "unsloth/Qwen3.5-9B-GGUF",
+  "source_model_id": "Qwen/Qwen3.5-9B",
+  "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+  "model_path": "models/cultural-reader/Qwen3.5-9B-Q8_0.gguf",
+  "model_bytes": 9527502048,
+  "model_sha256": "sha256:809626574d0cb43d4becfa56169980da2bb448f2299270f7be443cb89d0a6ae4",
+  "binary_path": "runtime/bonsai-query-parser/bin/llama-server",
+  "binary_sha256": "sha256:1ad69ebaada923760c52c1dc50daf198a22c2adb4a9dcccd25779fa7079f353b",
+  "minimum_available_gib": 12.0
+}

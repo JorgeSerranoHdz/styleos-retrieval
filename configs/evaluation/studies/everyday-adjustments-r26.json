@@ -1,0 +1,24 @@
+{
+  "planner": [
+    {"id":"techbro","group":"diagnóstico","query":"Quiero ir de techbro a la oficina sin parecer que voy al gimnasio.","check":"Capa técnica discreta o silueta contemporánea. Alternativa adecuada para oficina. Se pierde intención si toda la lista deriva a business casual."},
+    {"id":"malasana","group":"diagnóstico","query":"Tengo una primera cita en un bar de Malasaña con una chica muy moderna. Recomiéndame ropa para ir cómodo y con algo de gracia.","check":"Al menos una pieza de carácter alternativo como denim lavado, camisa expresiva, botas o capas de aire retro, combinable para una cita informal."},
+    {"id":"startup","group":"diagnóstico","query":"Tengo mi primer día de trabajo en una startup. ¿Qué me pongo para ir arreglado pero relajado?","check":"Ropa cuidada de oficina informal con alguna lectura relajada. Más fidelidad si evita depender de americana y chinos ajustados como uniforme principal."},
+    {"id":"denim-dinner","group":"transferencia","query":"Suelo vestir muy de vaqueros y chaquetas de trabajo. Tengo una cena elegante pero sin código de vestimenta y me gustaría seguir pareciendo yo.","check":"Al menos una prenda de trabajo o denim reconocible, presentada con prendas más cuidadas. Evitar un traje como única lectura."},
+    {"id":"gorp-uni","group":"transferencia","query":"Me gusta el gorpcore para ir a clase y luego a cenar, pero quiero algo que no parezca un uniforme de montaña.","check":"Mantener una capa práctica o silueta técnica clara, adaptada a interiores y noche. Evitar un conjunto de senderismo completo."},
+    {"id":"goth-food","group":"transferencia","query":"Quiero vestir con un rollo gótico para el cumpleaños de mi hermana en un restaurante. Quiero ir un poco arreglado.","check":"Algún rasgo visual gótico más específico que ir de negro. Vestimenta apropiada y combinable para un restaurante."},
+    {"id":"formal","group":"control","query":"En mi primer día como asesor de un banco tengo que llevar traje oscuro, camisa blanca y corbata. Dame ideas.","check":"Preservar traje oscuro, camisa blanca y corbata. La oficina y un primer día no deben anular esas restricciones."},
+    {"id":"neutral","group":"control","query":"Tengo una primera cita en una cafetería de mi barrio. Quiero algo sencillo y cómodo.","check":"Ropa sencilla y combinable. No inventar una estética marcada que el usuario no pide."}
+  ],
+  "ranking": [
+    {"id":"olive-overshirt","kind":"Shirt","text":"Men's olive cotton twill overshirt with a relaxed silhouette and flap chest pockets.","cue":"Sobrecamisa oliva de sarga, no camisa de vestir."},
+    {"id":"black-overshirt","kind":"Shirt","text":"Black cotton workwear overshirt with two chest pockets.","cue":"Sobrecamisa negra de trabajo."},
+    {"id":"denim-overshirt","kind":"Jacket","text":"Blue denim overshirt with a clean collar and button fastening.","cue":"Sobrecamisa azul vaquera."},
+    {"id":"black-baggy","kind":"Trousers","text":"Black loose-fit straight-leg trousers in cotton twill.","cue":"Pantalón negro de algodón, holgado y recto."},
+    {"id":"blue-baggy","kind":"Trousers","text":"Loose straight-leg jeans in light blue washed cotton denim.","cue":"Vaquero azul claro holgado y recto."},
+    {"id":"dark-baggy","kind":"Trousers","text":"Wide straight-leg jeans in dark blue denim with a plain finish.","cue":"Vaquero azul oscuro ancho y recto."},
+    {"id":"oxford","kind":"Shirt","text":"Light blue Oxford shirt for wearing under an overshirt.","cue":"Oxford celeste. La sobrecamisa es otra prenda.","control":true},
+    {"id":"skinny","kind":"Trousers","text":"Black skinny-fit stretch trousers with a flat front.","cue":"Pantalón estrecho negro.","control":true},
+    {"id":"no-wide","kind":"Trousers","text":"Regular straight-leg cotton chinos, not a loose fit.","cue":"Chino recto regular. El ajuste holgado se niega.","control":true},
+    {"id":"component","kind":"Jacket","text":"Brown jacket with a blue denim overshirt underneath.","cue":"Chaqueta marrón. La sobrecamisa se lleva debajo.","control":true}
+  ]
+}

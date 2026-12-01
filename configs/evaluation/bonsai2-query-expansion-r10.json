@@ -1,0 +1,121 @@
+{
+  "content_checksum": "sha256:0c4b21aeeb72631fa2bb33dc537220a2ead23d833fd4fc28856d85b5e0857583",
+  "schema_version": "1",
+  "config_id": "bonsai2-query-expansion-r10",
+  "state": "frozen",
+  "model_id": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+  "model_revision": "65f27a86966957c534ea6ad12149286e01ca7cc0",
+  "device": "metal",
+  "dtype": "ternary-pq2_0",
+  "max_new_tokens": 128,
+  "output_dir": "data/derived/evaluation/bonsai2-query-expansion-r10",
+  "schema_contract_id": "styleos.query_expansion.Expansion/v1",
+  "maximum_run_seconds": 540,
+  "system_prompt": "You expand English fashion searches for a menswear catalogue containing clothing, footwear and wearable accessories. The original search will always be retained by the application. Return only a JSON object with one field, brief: a short English sentence of at most 45 words describing plausible clothing characteristics that help retrieve the requested look. Use a few distinctive, concrete visual cues; mention at most two garment types, only if helpful. Cultural style references may suggest fashion associations, but these are possibilities, not facts about people or mandatory preferences. Respect explicit colors, garment types, exclusions and context. Do not invent exclusions, weather, events or personal preferences. Describe clothing, not venues or props. Do not repeat generic categories such as garments, footwear and accessories. If you cannot interpret the reference use an empty brief. Output the JSON instance, not the schema.",
+  "examples": [
+    {
+      "query": "I want a vintage bowling-alley look.",
+      "brief": "Relaxed menswear with retro color blocking, contrast trims and a boxy short-sleeve shirt."
+    },
+    {
+      "query": "I want a soft romantic look, but only blue shirts.",
+      "brief": "Blue shirts with soft drape, subtle texture and relaxed tailoring for a gentle, romantic feel."
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "parse-tech-office",
+      "text": "I want clothes for a tech-bro office.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-old-money-relaxed",
+      "text": "I want a relaxed old-money look.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-nordcore-urban",
+      "text": "I am looking for an urban nordcore look.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-clean-adult-streetwear-night",
+      "text": "I want clean, grown-up minimalist streetwear for a night out.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-finance-bro-after-work",
+      "text": "I want a finance-bro look for after work.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-startup-founder-sf",
+      "text": "I want to dress like a startup founder in San Francisco.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-creative-director",
+      "text": "I want a creative-director-at-an-agency look.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-japanese-minimalist-architect",
+      "text": "I want a minimalist Japanese architect look.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-adult-skater",
+      "text": "I want an adult skater look.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-quiet-luxury",
+      "text": "I want quiet luxury without looking pretentious.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-young-professor",
+      "text": "I want clothes for a young university lecturer.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-wine-bar-date",
+      "text": "I want an outfit for a date at a wine bar.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-copenhagen-sunday",
+      "text": "I want an outfit for a Sunday in Copenhagen.",
+      "split": "development"
+    },
+    {
+      "query_id": "parse-discreet-techwear",
+      "text": "I want understated techwear for everyday use.",
+      "split": "development"
+    }
+  ],
+  "protocol": {
+    "comparison": "Bonsai 2 candidate versus existing Qwen3.5-2B r6 on same fourteen development queries and same prompt; architecture, runtime and packing differ, so this is a system comparison rather than an isolated parameter-count ablation.",
+    "test_policy": "Development comparison only. Previously inspected fresh queries are spent; any selected candidate needs new held-out queries and human semantic review before retrieval.",
+    "decision": "Human semantic approval only permits a controlled original-versus-expanded retrieval test; no baseline replacement is inferred.",
+    "limitations": [
+      "Vendor general benchmarks do not measure cultural fashion-query expansion.",
+      "The published M5 Pro throughput is not a StyleOS latency result.",
+      "Server uses non-thinking, greedy decoding and a 128-token cap for the short expansion contract; vendor benchmarks use thinking mode."
+    ],
+    "memory_guard_revision": "r10 lowers the pre-load guard from 11 to 10.5 GiB before any model execution after a green-memory-pressure reading with zero swap and 10.95-10.96 GiB reclaimable by vm_stat. The smoke remains limited to one query and fails closed below this value."
+  },
+  "minimum_available_memory_gib": 10.5,
+  "model_filename": "Ternary-Bonsai-2-27B-PQ2_0.gguf",
+  "model_bytes": 7206168928,
+  "model_sha256": "3907dc1658db1f78a9826bf8d5bcb8dc65db0d466388937af57f2294fae62ec1",
+  "server_release": "prism-b10735-842b188",
+  "server_archive": "llama-prism-b10735-842b188-bin-macos-arm64.tar.gz",
+  "server_archive_sha256": "a5c7a4d1f4f4ac7571aefdda5d1861e92ae196588dabb92525265d4c4ccbb7bb",
+  "server_archive_url": "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b10735-842b188/llama-prism-b10735-842b188-bin-macos-arm64.tar.gz",
+  "runtime_dir": "runtime/bonsai-query-parser",
+  "seed": 42,
+  "context_tokens": 2048,
+  "maximum_start_seconds": 120,
+  "maximum_query_seconds": 30
+}

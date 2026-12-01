@@ -1,0 +1,18 @@
+[
+ {"id":"r2-lit-1","family":"literal","lang":"es","mode":"item","query":"Unos vaqueros negros rectos."},
+ {"id":"r2-lit-2","family":"literal","lang":"en","mode":"item","query":"A burgundy leather belt."},
+ {"id":"r2-lit-3","family":"literal","lang":"es","mode":"ideas","query":"Busco un jersey de cuello alto color crema."},
+ {"id":"r2-lit-4","family":"literal","lang":"en","mode":"ideas","query":"White canvas low-top sneakers."},
+ {"id":"r2-occ-1","family":"occasion","lang":"es","mode":"ideas","query":"Qué me pondría para visitar un museo de fotografía una mañana fresca."},
+ {"id":"r2-occ-2","family":"occasion","lang":"en","mode":"ideas","query":"Clothes for a relaxed breakfast at a hotel before a train journey."},
+ {"id":"r2-occ-3","family":"occasion","lang":"es","mode":"ideas","query":"Ideas para cocinar con amigos en casa un sábado de invierno."},
+ {"id":"r2-occ-4","family":"occasion","lang":"en","mode":"ideas","query":"I need comfortable layers for browsing a used book market outdoors."},
+ {"id":"r2-per-1","family":"person","lang":"es","mode":"ideas","query":"Quiero vestir como Ryuichi Sakamoto fuera del escenario."},
+ {"id":"r2-per-2","family":"person","lang":"en","mode":"ideas","query":"Something inspired by David Sylvian on stage in the early 1980s."},
+ {"id":"r2-per-3","family":"person","lang":"es","mode":"ideas","query":"Me interesa el estilo de Keith Richards fuera del escenario en los setenta."},
+ {"id":"r2-per-4","family":"person","lang":"en","mode":"ideas","query":"I'd like to dress like Toshiro Mifune off duty in the 1960s."},
+ {"id":"r2-sty-1","family":"subculture","lang":"es","mode":"ideas","query":"Quiero vestir como un Sloane Ranger londinense de los ochenta."},
+ {"id":"r2-sty-2","family":"subculture","lang":"en","mode":"ideas","query":"I want the Japanese cityboy aesthetic."},
+ {"id":"r2-sty-3","family":"subculture","lang":"es","mode":"ideas","query":"Ropa inspirada en la Tropicália brasileña de finales de los sesenta."},
+ {"id":"r2-sty-4","family":"subculture","lang":"en","mode":"ideas","query":"I'd like clothes inspired by the Belgian New Beat scene around 1988."}
+]

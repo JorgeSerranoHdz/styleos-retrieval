@@ -1,0 +1,14 @@
+{
+  "schema_version": "1",
+  "config_id": "hm-menswear-retrieval-admission-r1",
+  "state": "frozen",
+  "content_checksum": "sha256:043bfcd100cec73364e0905c3f61244e860460ac693217bb0538e6e4e64e0ef6",
+  "revision": "r1",
+  "catalog_path": "data/derived/hm-menswear/catalog-r1/catalog.jsonl",
+  "eligible_set_path": "data/derived/hm-menswear/catalog-r1/eligible-product-set.json",
+  "output_dir": "data/derived/hm-menswear/catalog-r1",
+  "excluded_product_groups": [
+    "Underwear"
+  ],
+  "rationale": "Underwear is not a useful visible outfit recommendation and introduces retrieval and evaluation noise."
+}

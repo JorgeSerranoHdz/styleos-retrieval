@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Candidatos para la demo — StyleOS</title>
+<style>
+body{margin:0;background:#f5f5f1;color:#222;font:16px system-ui}main{max-width:1250px;margin:auto;padding:28px}
+h1{font-size:28px}h2{font-size:22px}button,select,input{font:inherit;border:1px solid #ccc;border-radius:8px;background:white;padding:9px;cursor:pointer}
+nav,.controls,.review{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}button.active{background:#222;color:white}
+.note{color:#62625b;line-height:1.5}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px}
+article{background:white;border-radius:12px;padding:14px;border:2px solid transparent}article.judged{border-color:#748872}
+img{width:100%;height:235px;object-fit:contain;background:#fafafa}article p{font-size:14px}article select{width:100%}
+.stats{padding:12px;background:#eaeae4;border-radius:8px}.error{color:#a33131}.review{background:#eaeae4;padding:14px;border-radius:8px}
+details{font-size:13px;margin:10px 0}.sticky{position:sticky;top:0;background:#f5f5f1;padding:8px 0;z-index:1}
+</style>
+<main><h1>Candidatos para tus cinco consultas</h1>
+<p class="note">Comprueba si hay prendas que encajan más allá de los primeros diez resultados. Valora solo lo que puedas juzgar; los artículos sin valorar quedan desconocidos. Esta inspección muestra el origen de los candidatos y no es una evaluación ciega.</p>
+<p id="fake" class="error"></p><nav id="queries"></nav><h2 id="query"></h2>
+<div class="sticky"><div class="controls">
+<select id="mode"><option value="union">Ambos — candidatos alternados</option><option value="text">Texto</option><option value="image">Imagen</option></select>
+<select id="type"><option value="">Todos los tipos</option></select>
+<label>Revisor <input id="reviewer" placeholder="reviewer ID" size="10"></label>
+<button id="export">Exportar valoraciones JSONL</button></div><p id="summary" class="stats"></p></div>
+<div class="review"><label>¿Encuentras opciones adecuadas y diferentes? <select id="assessment"><option value="">Pendiente</option><option value="yes">Sí</option><option value="partial">Solo parcialmente</option><option value="no">No</option><option value="uncertain">No puedo decidir</option></select></label>
+<input id="comment" placeholder="Qué falta o qué se repite" style="flex:1;min-width:220px"></div>
+<div id="cards" class="cards"></div><p><button id="more">Mostrar 20 más</button></p>
+<p class="note">Texto e imagen conservan sus posiciones originales. «Ambos» alterna candidatos de los dos índices; no es una nueva fusión de relevancia. Filtrar por tipo solo cambia esta inspección. Los cosenos no son probabilidades de que una prenda encaje.</p>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const data=JSON.parse(document.getElementById('data').textContent);
+const key='styleos-coverage-'+data.config_checksum+'-'+data.candidates_checksum;
+let state;try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch{state={}}
+state.grades??={};state.reviews??={};let current=0,shown=20;
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('fake').textContent='No se pueden guardar los cambios en este navegador. Exporta antes de cerrar.'}}
+function node(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function query(){return data.queries[current]}
+function gradeKey(id){return query().query_id+'|'+id}
+function candidates(){let rows=query().candidates.slice(),mode=$('mode').value;
+ if(mode!=='union')rows=rows.filter(r=>r['in_'+mode+'_candidates']).sort((a,b)=>a[mode+'_rank']-b[mode+'_rank']);
+ return rows.filter(r=>!$('type').value||r.type===$('type').value)}
+function render(){const q=query();$('query').textContent=q.text;$('queries').replaceChildren();
+ data.queries.forEach((r,i)=>{const b=node('button',String(i+1));b.title=r.text;b.className=i===current?'active':'';b.onclick=()=>{current=i;shown=20;$('type').value='';renderTypes();render()};$('queries').append(b)});
+ const rows=candidates(),counts={};rows.forEach(r=>counts[r.type]=(counts[r.type]||0)+1);
+ const rated=q.candidates.filter(r=>state.grades[gradeKey(r.canonical_id)]!==undefined).length;
+ $('summary').textContent=rows.length+' candidatos · '+rated+' valorados · '+Object.entries(counts).map(([k,v])=>k+': '+v).join(' · ');
+ const review=state.reviews[q.query_id]||{};$('assessment').value=review.assessment||'';$('comment').value=review.comment||'';
+ $('cards').replaceChildren();rows.slice(0,shown).forEach(r=>{const card=node('article','');const g=state.grades[gradeKey(r.canonical_id)];if(g!==undefined)card.className='judged';
+ const img=document.createElement('img');img.src=r.image;img.alt=r.name;img.loading='lazy';img.onerror=()=>{img.alt='Imagen no disponible: '+r.name;card.append(node('p','Imagen no disponible; deja esta prenda sin valorar.'))};card.append(img);
+ card.append(node('p',r.name+' · '+r.type+(r.color?' · '+r.color:'')));
+ card.append(node('p','Posición texto '+r.text_rank+' · imagen '+r.image_rank));
+ const details=node('details','');details.append(node('summary','Descripción y puntuaciones'));details.append(node('p',r.description));details.append(node('p','Texto '+r.text_score.toFixed(3)+' · imagen '+r.image_score.toFixed(3)+' · '+r.canonical_id));card.append(details);
+ const s=document.createElement('select');[['','Sin valorar'],['0','0 · no encaja'],['1','1 · débil'],['2','2 · razonable'],['3','3 · claro']].forEach(([v,t])=>{const o=node('option',t);o.value=v;s.append(o)});s.value=g===undefined?'':String(g);
+ s.onchange=()=>{if(s.value==='')delete state.grades[gradeKey(r.canonical_id)];else state.grades[gradeKey(r.canonical_id)]=Number(s.value);save();render()};card.append(s);$('cards').append(card)});
+ $('more').hidden=shown>=rows.length;
+}
+function renderTypes(){const types=[...new Set(query().candidates.map(r=>r.type))].sort();$('type').replaceChildren();const all=node('option','Todos los tipos');all.value='';$('type').append(all);types.forEach(t=>{const o=node('option',t);o.value=t;$('type').append(o)})}
+$('mode').onchange=()=>{shown=20;render()};$('type').onchange=()=>{shown=20;render()};$('more').onclick=()=>{shown+=20;render()};
+function reviewChange(){state.reviews[query().query_id]={assessment:$('assessment').value,comment:$('comment').value};save()}
+$('assessment').onchange=reviewChange;$('comment').oninput=reviewChange;
+$('export').onclick=()=>{const reviewer=$('reviewer').value.trim();if(!reviewer){alert('Indica el nombre del revisor.');return}
+ const common={schema_version:'1',experiment_id:'hm-menswear-demo-candidate-coverage-r1',config_checksum:data.config_checksum,candidates_checksum:data.candidates_checksum,reviewer,fake:data.fake,evaluation_scope:'unblinded_candidate_inspection',timestamp:new Date().toISOString()};
+ const rows=[];for(const q of data.queries){const review=state.reviews[q.query_id];if(review?.assessment||review?.comment)rows.push({...common,record_type:'query_review',query_id:q.query_id,text:q.text,...review});
+ for(const p of q.candidates){const grade=state.grades[q.query_id+'|'+p.canonical_id];if(grade!==undefined)rows.push({...common,record_type:'product_judgment',query_id:q.query_id,canonical_id:p.canonical_id,grade})}}
+ if(!rows.length){alert('Todavía no hay valoraciones que exportar.');return}const url=URL.createObjectURL(new Blob([rows.map(r=>JSON.stringify(r)).join('\n')+'\n'],{type:'application/x-ndjson'}));const a=document.createElement('a');a.href=url;a.download='demo-candidate-coverage-judgments.jsonl';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+if(data.fake)$('fake').textContent='PRUEBA SINTÉTICA: estos productos no son resultados reales.';renderTypes();render();
+</script></html>

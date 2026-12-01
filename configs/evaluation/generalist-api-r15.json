@@ -1,0 +1,15 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "max_calls": 30,
+  "max_searches": 15,
+  "max_total_usd": 2.0,
+  "max_input_bytes": 16000,
+  "max_output_tokens": 1500,
+  "timeout_seconds": 90,
+  "input_usd_per_million": 0.1,
+  "output_usd_per_million": 0.5,
+  "search_usd_per_call": 0.01,
+  "context_upper_bound": 128000,
+  "pricing_checked": "2026-11-25"
+}

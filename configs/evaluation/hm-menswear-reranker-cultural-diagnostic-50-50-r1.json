@@ -1,0 +1,25 @@
+{
+  "schema_version": "1",
+  "config_id": "hm-menswear-reranker-cultural-diagnostic-50-50-r1",
+  "state": "frozen",
+  "purpose": "spent cultural-probe diagnostic for fixed 50-50 text-image candidate coverage",
+  "source_test_config_path": "configs/evaluation/hm-menswear-reranker-cultural-heldout-r1.json",
+  "source_test_config_checksum": "sha256:de895b573a0feee1cd9ea5256c448eec3aeeaf069ca238538b1bcb96665cd495",
+  "source_query_manifest_path": "data/derived/evaluation/hm-menswear-reranker-cultural-heldout-r1/query-manifest.json",
+  "source_query_manifest_checksum": "sha256:0d602af89f0354f76b5f58c304c7f936d1100d221427c3893eaf67ff5f893b56",
+  "source_pool_path": "data/derived/evaluation/hm-menswear-reranker-cultural-heldout-r1/judgment-pool.json",
+  "source_pool_checksum": "sha256:b5e82ce1b512742156d0b82b4bd8c983f646ad012ecd1ef532cb1c2e33c00794",
+  "product_job_config_path": "configs/model-setup/qwen3-vl-full-catalog-embeddings-r2.json",
+  "product_job_config_checksum": "sha256:5dcdbe3935af8c4454798e245ab0b560253cff00ae35202b9b96518f0e63a3f0",
+  "reranker_config_path": "configs/model-setup/qwen3-vl-reranker-2b-r1.json",
+  "reranker_config_checksum": "sha256:be7de2e1ab7041aecd4083bf1e6af726ebe276270986c27709fd643a08743bd3",
+  "query_ids": [
+    "test-dark-rave",
+    "test-first-date-confident"
+  ],
+  "text_candidate_count": 50,
+  "image_candidate_count": 50,
+  "top_k": 10,
+  "output_dir": "data/derived/evaluation/hm-menswear-reranker-cultural-diagnostic-50-50-r1",
+  "content_checksum": "sha256:97c0014db733bdd94d52b2d26b975a04a1e2d5e39c1f5a5d865683c605768ce0"
+}

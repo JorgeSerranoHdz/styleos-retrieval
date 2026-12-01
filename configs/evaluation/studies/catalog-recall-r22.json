@@ -1,0 +1,18 @@
+[
+  {"id":"red-knit","control":false,"description":"Red rib-knit wool hat with a turned-up brim.","types":["Beanie"],"cue":"Gorro de punto rojo sin visera."},
+  {"id":"green-knit","control":false,"description":"Gorro verde oscuro de punto grueso, con vuelta ancha.","types":["Beanie"],"cue":"Gorro de punto verde oscuro sin visera."},
+  {"id":"beige-knit","control":false,"description":"Gorro beige liso de punto fino.","types":["Beanie"],"cue":"Gorro de punto beige sin visera."},
+  {"id":"red-cap","control":false,"description":"Gorra roja de béisbol con visera curva y ajuste trasero.","types":["Cap"],"cue":"Gorra de béisbol roja con visera curva."},
+  {"id":"green-cap","control":false,"description":"Dark green cotton baseball cap with a curved peak and no visible logo.","types":["Cap"],"cue":"Gorra de béisbol verde oscuro y de visera curva."},
+  {"id":"black-vest","control":false,"description":"Chaleco negro acolchado, con cremallera frontal y cuello alto.","types":["Outdoor Waistcoat"],"cue":"Chaleco negro acolchado con cremallera y cuello alto."},
+  {"id":"green-vest","control":false,"description":"Dark green quilted gilet with a zip front.","types":["Outdoor Waistcoat"],"cue":"Chaleco acolchado verde oscuro con cremallera."},
+  {"id":"black-bag","control":false,"description":"Bandolera negra compacta de tejido técnico.","types":["Cross-body bag"],"cue":"Bolsa bandolera compacta negra."},
+  {"id":"white-loafer","control":false,"description":"White loafer in smooth leather with a visible stitched apron toe.","types":["Flat shoes"],"cue":"Mocasín blanco."},
+  {"id":"orange-coat","control":false,"description":"Abrigo naranja de lana con solapas y botones.","types":["Coat"],"cue":"Abrigo naranja de apariencia lanosa con solapas y botones."},
+  {"id":"detail","control":true,"description":"Zapatillas de lona con suela roja y cordones de algodón.","types":["Sneakers"],"cue":"Rojo describe la suela."},
+  {"id":"detail-leading","control":true,"description":"Black-soled canvas sneakers with a low profile.","types":["Sneakers"],"cue":"Negro describe la suela."},
+  {"id":"vague","control":true,"description":"A baseball cap in a vivid colour with a curved peak.","types":["Cap"],"cue":"Vivo no especifica un color."},
+  {"id":"negation","control":true,"description":"Gorra de béisbol de algodón que no sea roja.","types":["Cap"],"cue":"Rojo está negado."},
+  {"id":"multi","control":true,"description":"Black and red track jacket with large colour-block panels.","types":["Jacket"],"cue":"Negro y rojo definen un diseño bicolor."},
+  {"id":"material","control":true,"description":"Polo de algodón blanco roto con botones oscuros.","types":["Polo shirt"],"cue":"La descripción del tejido queda fuera del patrón conservador del nombre y su adjetivo."}
+]

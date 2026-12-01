@@ -1,0 +1,24 @@
+{
+  "schema_version": "1",
+  "config_id": "hm-menswear-demo-candidate-coverage-r1",
+  "state": "frozen",
+  "content_checksum": "sha256:1e52e0723548901b4596404a0e3cd45f2612cce46d333bde664d020cf7dfe03b",
+  "split": "development",
+  "purpose": "Owner's exact English demo requests. Diagnose candidate coverage before diversity or expansion changes; no baseline selection or catalogue-wide recall claim.",
+  "encoder_config_path": "configs/model-setup/qwen3-vl-embedding-2b-r3.json",
+  "encoder_config_checksum": "sha256:49d4dfe6758e13375fb4cf0e8a0fb871d61f14ef9ae09f802c1a6fdae19a2d0d",
+  "product_job_config_path": "configs/model-setup/qwen3-vl-full-catalog-embeddings-r2.json",
+  "product_job_config_checksum": "sha256:5dcdbe3935af8c4454798e245ab0b560253cff00ae35202b9b96518f0e63a3f0",
+  "catalog_path": "data/derived/hm-menswear/catalog-r1/catalog.jsonl",
+  "output_dir": "data/derived/evaluation/hm-menswear-demo-candidate-coverage-r1",
+  "candidates_per_modality": 100,
+  "timeout_seconds": 540,
+  "minimum_available_memory_gib": 8,
+  "queries": [
+    {"query_id": "dev-demo-first-date", "text": "I want clothes for a first date."},
+    {"query_id": "dev-demo-rave", "text": "I want clothes for a rave."},
+    {"query_id": "dev-demo-tech-bro", "text": "I want tech-bro style clothes for the office."},
+    {"query_id": "dev-demo-beach-dinner", "text": "I want clothes for a summer dinner at the beach."},
+    {"query_id": "dev-demo-formal-office", "text": "I want formal clothes for the office."}
+  ]
+}

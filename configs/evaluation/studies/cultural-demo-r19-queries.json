@@ -1,0 +1,86 @@
+[
+  {
+    "id": "01",
+    "family": "aparición",
+    "mode": "ideas",
+    "query": "Quiero vestir como Marty McFly en el cartel de la primera película de Regreso al futuro. Dame prendas de diario."
+  },
+  {
+    "id": "02",
+    "family": "aparición",
+    "mode": "ideas",
+    "query": "Give me the Dude’s look from the supermarket opening of The Big Lebowski, adapted for wearing outside."
+  },
+  {
+    "id": "03",
+    "family": "persona",
+    "mode": "ideas",
+    "query": "¿Qué me pondría para recordar a Bill Cunningham cuando recorría Nueva York fotografiando gente?"
+  },
+  {
+    "id": "04",
+    "family": "persona",
+    "mode": "ideas",
+    "query": "How could I dress like Andy Warhol in his Factory years in the 1960s?"
+  },
+  {
+    "id": "05",
+    "family": "tradición",
+    "mode": "ideas",
+    "query": "Quiero llevar algo inspirado en los Pearly Kings londinenses, pero ponible para salir por la noche."
+  },
+  {
+    "id": "06",
+    "family": "estética cotidiana",
+    "mode": "ideas",
+    "query": "Give me tenniscore for a café after work. I want to look like a spectator and keep my legs covered."
+  },
+  {
+    "id": "07",
+    "family": "transferencia conocida",
+    "mode": "ideas",
+    "query": "Quiero el Midtown Uniform de un analista de finanzas en Manhattan, sin logotipos llamativos."
+  },
+  {
+    "id": "08",
+    "family": "transferencia conocida",
+    "mode": "ideas",
+    "query": "I want British terrace casuals for a match day, without wearing a team shirt."
+  },
+  {
+    "id": "09",
+    "family": "ideas",
+    "mode": "ideas",
+    "query": "Trabajo de pie en una librería y luego tengo una cena informal. Quiero calzado cerrado y nada de vaqueros."
+  },
+  {
+    "id": "10",
+    "family": "ideas",
+    "mode": "ideas",
+    "query": "I have an outdoor graduation and then a long train ride. I need a light removable layer and no tie."
+  },
+  {
+    "id": "11",
+    "family": "ideas",
+    "mode": "ideas",
+    "query": "¿Cómo me visto al estilo «zolven patioflux»?"
+  },
+  {
+    "id": "12",
+    "family": "ideas",
+    "mode": "ideas",
+    "query": "Give me the threllow quayshift look."
+  },
+  {
+    "id": "13",
+    "family": "item",
+    "mode": "item",
+    "query": "Un cinturón estrecho marrón oscuro."
+  },
+  {
+    "id": "14",
+    "family": "item",
+    "mode": "item",
+    "query": "A plain light grey zip hoodie."
+  }
+]

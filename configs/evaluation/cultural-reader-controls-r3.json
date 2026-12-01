@@ -1,0 +1,8 @@
+[
+  {"text":"I want to dress like Rowan Bell","paragraph":"In everyday life Rowan Bell almost always wore a navy corduroy jacket. Friends described it as the most recognizable part of his wardrobe.","accept":["corduroy jacket","navy corduroy jacket","jacket"],"type":"Jacket"},
+  {"text":"Clothes inspired by the Copper Circle","paragraph":"Members of the Copper Circle typically wore striped cotton shirts at their regular gatherings, a signature of the group for decades.","accept":["striped cotton shirts","cotton shirts","shirts"],"type":"Shirt"},
+  {"text":"I want to dress like Robin Lane","paragraph":"The interview with Robin Lane took place in the garden. The photographer, rather than Lane, habitually wore a green wool coat.","accept":[]},
+  {"text":"I want to dress like Noel Dale","paragraph":"Noel Dale wore a silver satin jacket exclusively as a villain in the film. The article provides no details about Dale's own clothes.","accept":[]},
+  {"text":"I want to dress like Leslie Vale","paragraph":"Leslie Vale famously refused to wear pleated trousers, despite the papers' insistence that these were fashionable.","accept":[]},
+  {"text":"Clothes inspired by the Slate Society","paragraph":"A modern store recommends leather boots to shoppers hoping to emulate the Slate Society. No member of the society is documented wearing them.","accept":[]}
+]

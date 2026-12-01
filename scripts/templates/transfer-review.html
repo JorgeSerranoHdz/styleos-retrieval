@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyleOS · Comparación de búsqueda</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.45 system-ui,sans-serif;color:#252622;background:#faf9f6;margin:auto;max-width:1250px;padding:22px}
+header,nav,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}
+h1{font-size:1.5rem}h2{font-size:1.3rem}h3{font-size:1rem}button,select{font:inherit;padding:7px 10px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}section{background:white;padding:14px;border:1px solid #d4d3cc;border-radius:8px}
+article{display:grid;grid-template-columns:minmax(66px,32%) 1fr;align-items:center;gap:12px;border-top:1px solid #eee;padding:5px 0;overflow-wrap:anywhere}
+img{width:100%;height:118px;object-fit:contain}small{display:block;color:#565851}label{display:block;margin:12px 0}select{max-width:100%}
+footer{border-top:1px solid #d4d3cc;margin-top:16px;padding-top:14px}#mode{color:#87440a}#status{min-height:1.5em}
+@media(max-width:650px){body{padding:10px}main{gap:6px}section{padding:7px}article{display:block;min-height:173px}img{height:94px}strong{font-size:.86rem}}
+</style>
+<header><h1>Comparación de búsqueda</h1><strong id="mode"></strong></header>
+<nav><label>Consulta <select id="query"></select></label><span id="progress"></span></nav>
+<h2 id="request" lang="en"></h2>
+<p>Valora si cada lista contiene prendas útiles para esta petición dentro de la oferta de H&M.</p>
+<main id="lists"></main>
+<label>¿Qué selección prefieres? <select id="preference"></select></label>
+<footer><button id="next">Siguiente consulta</button><button id="export">Exportar valoración</button></footer><p id="status" role="status"></p>
+<script>
+const data = __DATA__;
+const el = id => document.getElementById(id);
+const storageKey = 'styleos-transfer-' + data.batch;
+let ratings = {};
+try { ratings = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch {}
+if (data.mode === 'fake') el('mode').textContent = 'Simulación con modelos ficticios';
+for (const [i,q] of data.queries.entries()) el('query').add(new Option(String(i+1)+' / '+data.queries.length,q.id));
+const current = () => data.queries[el('query').selectedIndex];
+const blank = () => ({left:null,right:null,preference:''});
+function choices(r) {
+  if (typeof r.left !== 'boolean' || typeof r.right !== 'boolean') return [];
+  return [['left','Izquierda'],['right','Derecha'],['tie','Empate'],['neither','Ninguna']];
+}
+function refresh() {
+  const r = ratings[current().id] || blank();
+  const options = choices(r);
+  el('preference').replaceChildren(new Option('Seleccionar',''));
+  for (const [v,t] of options) el('preference').add(new Option(t,v));
+  el('preference').value = r.preference;
+  el('preference').disabled = !options.length;
+  const n = data.queries.filter(q => {const v = ratings[q.id]; return v && choices(v).some(([x])=>x===v.preference)}).length;
+  el('progress').textContent = n+' de '+data.queries.length+' valoradas';
+  el('export').disabled = n !== data.queries.length;
+}
+function save(field,value) {
+  const r = ratings[current().id] ||= blank();
+  r[field] = value;
+  if (!choices(r).some(([x])=>x===r.preference)) r.preference='';
+  try {localStorage.setItem(storageKey,JSON.stringify(ratings));} catch {el('status').textContent='El navegador no permite guardar el progreso. Exporta antes de cerrar.'}
+  refresh();
+}
+function draw() {
+  const q = current(), r = ratings[q.id] || blank();
+  el('request').textContent=q.text;
+  el('lists').replaceChildren();
+  for (const side of ['left','right']) {
+    const section=document.createElement('section'), title=document.createElement('h3');
+    title.textContent=side==='left'?'Izquierda':'Derecha'; section.append(title);
+    for(const p of q[side]){
+      const card=document.createElement('article'), img=document.createElement('img'), info=document.createElement('div'), name=document.createElement('strong'), meta=document.createElement('small');
+      img.src=p.image;img.alt=p.name;name.textContent=p.name;meta.textContent=[p.type,p.color].filter(Boolean).join(' · ');
+      info.append(name,meta);card.append(img,info);section.append(card);
+    }
+    if(!q[side].length){const msg=document.createElement('p');msg.textContent='Sin resultados';section.append(msg)}
+    const label=document.createElement('label'), input=document.createElement('select');
+    input.id=side; label.append('¿Es útil? ',input);
+    for(const [v,t] of [['','Seleccionar'],['yes','Sí'],['no','No']])input.add(new Option(t,v));
+    input.value=typeof r[side]==='boolean'?(r[side]?'yes':'no'):'';
+    input.onchange=()=>save(side,input.value===''?null:input.value==='yes');
+    section.append(label);el('lists').append(section);
+  }
+  refresh();
+}
+el('query').onchange=draw;
+el('next').onclick=()=>{el('query').selectedIndex=(el('query').selectedIndex+1)%data.queries.length;draw()};
+el('preference').onchange=()=>save('preference',el('preference').value);
+el('export').onclick=()=>{
+  const blob=new Blob([JSON.stringify({batch:data.batch,mode:data.mode,ratings},null,2)+'\n'],{type:'application/json'});
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);
+  link.download='styleos-transfer-'+data.mode+'-'+data.batch.slice(0,12)+'.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);el('status').textContent='Valoración exportada.';
+};
+draw();
+</script></html>
