@@ -12,68 +12,17 @@ catalogue products, each with its photograph, name and colour.
 The project covers data preparation, local multimodal embeddings, query
 expansion, retrieval and evaluation.
 
-## Clone and check the project
+## Running the demo locally
 
-You need Python 3.12 and uv. From a terminal, run
+The demo uses Python 3.12 and uv. Running the test suite only requires the
+Python dependencies. The web demo also needs the prepared H&M catalogue,
+product images and embeddings. The catalogue contains 12,109 rows, each
+with one image vector and one text vector, both 2,048-dimensional.
 
-```sh
-git clone https://github.com/JorgeSerranoHdz/styleos-retrieval.git
-cd styleos-retrieval
-uv sync --locked
-uv run --locked python scripts/run_quality_checks.py
-```
-
-The quality command runs linting, type checking and the test suite. The 248 tests
-use synthetic fixtures and run without the dataset, model weights or API keys.
-
-## Run the demo
-
-The catalogue, product images, model weights and generated embeddings are stored
-locally and excluded from Git. A fresh clone is enough to run the tests. Running
-the web demo also requires those assets, including in simulated mode.
-
-The preparation pipeline builds a canonical catalogue from the source H&M CSV,
-acquires and validates product images, applies the menswear admission policy,
-and creates compact metadata documents. The paired embedding job then produces
-image and text matrices in the same article order. Obtain the source data under
-its dataset terms before running these stages.
-
-The entrypoints are in `scripts/`, with preparation details in
-`scripts/README.md`. The frozen full-catalogue job is
-`configs/model-setup/qwen3-vl-full-catalog-embeddings-r2.json`. Its preflight
-checks the inputs before inference, and the generator supports resuming an
-interrupted run. The accepted catalogue has 12,109 rows and two
-2,048-dimensional vectors per row.
-
-Once the catalogue and matrices are prepared, you can check the interface with
-simulated plans and query vectors
-
-```sh
-.venv/bin/python scripts/serve_styleos.py --fake --port 8781
-```
-
-Visit `http://127.0.0.1:8781/` in your browser. This mode exercises the application
-flow with real catalogue assets and simulated inference.
-
-The tested live setup uses Apple Silicon, Metal and the pinned
-Qwen3-VL-Embedding-2B checkpoint. Install the optional model dependencies with
-
-```sh
-uv sync --locked --extra local-model
-```
-
-Style and occasion searches also need an OpenAI API key with access to the
-configured planner, `gpt-6.1-terra` with low reasoning effort. On macOS, the
-included helper prompts for the key, stores it in Keychain and passes it to the
-server process
-
-```sh
-sh scripts/with_openai_key.sh save
-sh scripts/with_openai_key.sh run .venv/bin/python scripts/serve_styleos.py
-```
-
-Visit `http://127.0.0.1:8780/`. The desktop layout keeps the search area compact
-and shows ten results in two rows for recording the demo.
+The tested live setup uses Apple Silicon, Metal and Qwen3-VL-Embedding-2B.
+Style and occasion searches also need an OpenAI API key with access to
+the hosted planner, GPT-6.1 Terra. A simulated mode exercises the interface
+with real catalogue assets and simulated inference.
 
 ## How search works
 
@@ -136,20 +85,6 @@ planner timing is recorded separately. API costs use the token rates recorded
 for the experiment and exclude hardware, electricity and catalogue preparation.
 Returning products also leaves their suitability for the requested style open
 to review.
-
-The fixed requests and rules are in
-`configs/evaluation/studies/portfolio-eval-cases.json`. With the prepared catalogue
-and matrices available, this command exercises the evaluation flow with simulated
-inference and writes a new report
-
-```sh
-.venv/bin/python scripts/evaluate_portfolio_demo.py --fake --output data/derived/evaluation/portfolio-preview.json
-```
-
-A live local replay requires the matching saved planner ledger and Qwen
-checkpoint. The public repository includes the evaluation code and case
-definitions. Original generated reports and human annotations are local research
-records.
 
 ### Extending the evaluation
 
@@ -257,4 +192,4 @@ and combined query/profile evaluation remain open questions.
 
 StyleOS is an independent research project. The H&M name and wordmark identify
 the source catalogue. The wordmark vector is credited to Afrank99 on
-[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:H%26M-Logo.svg).
+Wikimedia Commons.
