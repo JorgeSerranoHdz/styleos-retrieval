@@ -354,6 +354,12 @@ def test_synthetic_end_to_end_pipeline(tmp_path: Path) -> None:
     assert second_run["accepted_total"] == 30
     assert second_run["rejected_total"] == 0
     assert second_run["accepted_this_run"] == 5
+    assert (teacher_dir / "progress.json").is_file()
+    assert (teacher_dir / "runtime.json").is_file()
+    progress = json.loads((teacher_dir / "progress.json").read_text(encoding="utf-8"))
+    assert progress["completed"] == 30
+    assert progress["total"] == 30
+    assert progress["accepted_total"] == 30
 
     sft_dir = tmp_path / "sft"
     sft_manifest = prep_mod.prepare_sft_splits(

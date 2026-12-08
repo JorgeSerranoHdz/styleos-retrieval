@@ -94,96 +94,168 @@ def run_generation(
     output_dir.mkdir(parents=True, exist_ok=True)
     accepted_path = output_dir / "accepted.jsonl"
     rejected_path = output_dir / "rejected.jsonl"
-    done_ids = _load_done_ids((accepted_path, rejected_path))
+    progress_path = output_dir / "progress.json"
+    runtime_path = output_dir / "runtime.json"
+
+    accepted_ids = _load_done_ids((accepted_path,))
+    rejected_ids = _load_done_ids((rejected_path,))
+    done_ids = accepted_ids | rejected_ids
     pending = [row for row in rows if row["seed_id"] not in done_ids]
+    already_done = sum(1 for row in rows if row["seed_id"] in done_ids)
+    running_accepted = len(accepted_ids)
+    running_rejected = len(rejected_ids)
 
     schema_cache: dict[tuple[str, ...] | None, dict[str, Any]] = {}
     runtime: dict[str, Any] = {"fake": fake}
     accepted_new = 0
     rejected_new = 0
 
+    def _write_progress(
+        completed: int, last_seed_id: str | None, last_status: str
+    ) -> None:
+        progress_path.write_text(
+            json.dumps(
+                {
+                    "completed": completed,
+                    "total": len(rows),
+                    "accepted_total": running_accepted,
+                    "rejected_total": running_rejected,
+                    "last_seed_id": last_seed_id,
+                    "last_status": last_status,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+
     def _process(generate_fn: Any) -> None:
-        nonlocal accepted_new, rejected_new
+        nonlocal accepted_new, rejected_new, running_accepted, running_rejected
         with (
             accepted_path.open("a", encoding="utf-8") as acc_handle,
             rejected_path.open("a", encoding="utf-8") as rej_handle,
         ):
-            for row in pending:
+            for idx, row in enumerate(pending, start=already_done + 1):
                 allowed = row.get("allowed_categories")
                 key = tuple(allowed) if isinstance(allowed, list) else None
                 if key not in schema_cache:
                     schema_cache[key] = build_json_schema(key)
                 user_msg = format_user_message(row["query"], key)
                 started = time.perf_counter()
-                raw = generate_fn(
-                    row,
-                    user_msg,
-                    schema_cache[key],
-                )
+                raw = ""
+                gen_error: Exception | None = None
+                try:
+                    raw = generate_fn(
+                        row,
+                        user_msg,
+                        schema_cache[key],
+                    )
+                except (ValueError, KeyError, TypeError, OSError, TimeoutError) as error:
+                    gen_error = error
                 elapsed_ms = (time.perf_counter() - started) * 1000.0
-                report = validate_decision_against_query(
-                    raw, row["query"], allowed_categories=key
-                )
-                kind_ok = (
-                    report.decision is not None
-                    and (report.decision.kind == "clarify") == bool(row.get("expect_clarify"))
-                )
-                if report.valid and kind_ok and report.decision is not None:
-                    record = {
-                        **row,
-                        "user_message": user_msg,
-                        "assistant_json": report.decision.model_dump_json(),
-                        "preservation_rate": report.preservation_rate,
-                        "latency_ms": round(elapsed_ms, 3),
-                    }
-                    acc_handle.write(json.dumps(record, ensure_ascii=False) + "\n")
-                    acc_handle.flush()
-                    accepted_new += 1
-                else:
-                    errs = list(report.errors)
-                    if report.decision is not None and not kind_ok:
-                        errs.append(
-                            f"unexpected_kind:{report.decision.kind}"
-                        )
+
+                if gen_error is not None:
                     record = {
                         **row,
                         "raw_output": raw,
-                        "errors": errs,
+                        "errors": [f"generation_error:{gen_error}"],
                         "latency_ms": round(elapsed_ms, 3),
                     }
                     rej_handle.write(json.dumps(record, ensure_ascii=False) + "\n")
                     rej_handle.flush()
                     rejected_new += 1
+                    running_rejected += 1
+                    last_status = "error"
+                else:
+                    report = validate_decision_against_query(
+                        raw, row["query"], allowed_categories=key
+                    )
+                    kind_ok = (
+                        report.decision is not None
+                        and (report.decision.kind == "clarify")
+                        == bool(row.get("expect_clarify"))
+                    )
+                    if report.valid and kind_ok and report.decision is not None:
+                        record = {
+                            **row,
+                            "user_message": user_msg,
+                            "assistant_json": report.decision.model_dump_json(),
+                            "preservation_rate": report.preservation_rate,
+                            "latency_ms": round(elapsed_ms, 3),
+                        }
+                        acc_handle.write(
+                            json.dumps(record, ensure_ascii=False) + "\n"
+                        )
+                        acc_handle.flush()
+                        accepted_new += 1
+                        running_accepted += 1
+                        last_status = "accepted"
+                    else:
+                        errs = list(report.errors)
+                        if report.decision is not None and not kind_ok:
+                            errs.append(f"unexpected_kind:{report.decision.kind}")
+                        record = {
+                            **row,
+                            "raw_output": raw,
+                            "errors": errs,
+                            "latency_ms": round(elapsed_ms, 3),
+                        }
+                        rej_handle.write(
+                            json.dumps(record, ensure_ascii=False) + "\n"
+                        )
+                        rej_handle.flush()
+                        rejected_new += 1
+                        running_rejected += 1
+                        last_status = "rejected"
 
-    if pending:
-        if fake:
-            _process(
-                lambda row, _msg, _schema: simulate_teacher_response(
-                    row["query"],
-                    row.get("allowed_categories"),
-                    expect_clarify=bool(row.get("expect_clarify")),
+                _write_progress(idx, row["seed_id"], last_status)
+                print(
+                    f"[{idx}/{len(rows)}] {row['seed_id']} {last_status} ({elapsed_ms:.0f} ms)",
+                    flush=True,
                 )
-            )
-        else:
-            with (
-                demo.model_lock(),
-                tempfile.TemporaryDirectory(
-                    dir=output_dir, prefix="llama-run-"
-                ) as tmp,
-                rtc.planner(
-                    Path(tmp),
-                    False,
-                    runtime,
-                    local_model=str(model_config_path),
-                ) as generate,
-            ):
+
+    try:
+        if pending:
+            if fake:
                 _process(
-                    lambda _row, msg, schema: generate(
-                        msg,
-                        system=EXPANDER_SYSTEM_PROMPT,
-                        response_format={"type": "json_object", "schema": schema},
+                    lambda row, _msg, _schema: simulate_teacher_response(
+                        row["query"],
+                        row.get("allowed_categories"),
+                        expect_clarify=bool(row.get("expect_clarify")),
                     )
                 )
+            else:
+                with (
+                    demo.model_lock(),
+                    tempfile.TemporaryDirectory(
+                        dir=output_dir, prefix="llama-run-"
+                    ) as tmp,
+                    rtc.planner(
+                        Path(tmp),
+                        False,
+                        runtime,
+                        local_model=str(model_config_path),
+                        parallel_slots=1,
+                    ) as generate,
+                ):
+                    _process(
+                        lambda _row, msg, schema: generate(
+                            msg,
+                            system=EXPANDER_SYSTEM_PROMPT,
+                            response_format={
+                                "type": "json_object",
+                                "schema": schema,
+                            },
+                        )
+                    )
+        elif not progress_path.exists():
+            _write_progress(already_done, None, "complete")
+    finally:
+        runtime_path.write_text(
+            json.dumps(runtime, ensure_ascii=False, indent=2, default=str) + "\n",
+            encoding="utf-8",
+        )
 
     total_accepted = len(_load_done_ids((accepted_path,)))
     total_rejected = len(_load_done_ids((rejected_path,)))
