@@ -118,6 +118,7 @@ class SeedQuery:
     """Single SFT input seed with target taxonomy mode and expected supervision metadata."""
 
     seed_id: str
+    family_id: str
     slice: SeedSlice
     language: Literal["es", "en"]
     taxonomy_mode: TaxonomyMode
@@ -168,7 +169,7 @@ def categories_for_mode(mode: TaxonomyMode) -> tuple[str, ...] | None:
     return None
 
 
-def _build_cultural_pool() -> list[tuple[Literal["es", "en"], str]]:
+def _build_cultural_pool() -> list[tuple[Literal["es", "en"], str, str]]:
     icons = (
         ("Paul Newman", "70s casual racing", "casual años 70"),
         ("Alain Delon", "clean Riviera tailoring", "sastrería Riviera"),
@@ -207,22 +208,34 @@ def _build_cultural_pool() -> list[tuple[Literal["es", "en"], str]]:
         "under 90 euros",
         "under 120 euros without logos",
     )
-    out: list[tuple[Literal["es", "en"], str]] = []
+    out: list[tuple[Literal["es", "en"], str, str]] = []
     for name, _, ctx_es in icons:
         for tail_es in contexts_es:
-            out.append(("es", f"Quiero vestir inspirado en {name} ({ctx_es}) {tail_es}."))
+            out.append(
+                (
+                    "es",
+                    f"Quiero vestir inspirado en {name} ({ctx_es}) {tail_es}.",
+                    "cult:" + normalize_for_dedup(name).replace(" ", "-"),
+                )
+            )
         for tail_en in contexts_en:
-            out.append(("en", f"I want an outfit inspired by {name} {tail_en}."))
+            out.append(
+                (
+                    "en",
+                    f"I want an outfit inspired by {name} {tail_en}.",
+                    "cult:" + normalize_for_dedup(name).replace(" ", "-"),
+                )
+            )
     return out
 
 
-def _build_aesthetic_pool() -> list[tuple[Literal["es", "en"], str]]:
+def _build_aesthetic_pool() -> list[tuple[Literal["es", "en"], str, str]]:
     styles = (
-        ("gorpcore", "gorpcore urbano"),
+        ("western workwear", "workwear vaquero del oeste"),
         ("quiet luxury", "lujo silencioso"),
         ("mod británico", "British mod"),
-        ("Japanese cityboy", "cityboy japonés"),
-        ("scandi minimalism", "minimalismo escandinavo"),
+        ("Mediterranean resort linen", "lino resort mediterráneo"),
+        ("Milanese knitwear", "punto milanés"),
         ("normcore", "normcore pulido"),
         ("dark academia", "dark academia"),
         ("coastal grandmother", "estilo costero relajado"),
@@ -251,16 +264,28 @@ def _build_aesthetic_pool() -> list[tuple[Literal["es", "en"], str]]:
         "for an autumn city walk",
         "for an informal Friday at work",
     )
-    out: list[tuple[Literal["es", "en"], str]] = []
+    out: list[tuple[Literal["es", "en"], str, str]] = []
     for style_en, style_es in styles:
         for occ_es in occasions_es:
-            out.append(("es", f"Busco un look {style_es} {occ_es}."))
+            out.append(
+                (
+                    "es",
+                    f"Busco un look {style_es} {occ_es}.",
+                    "aest:" + normalize_for_dedup(style_en).replace(" ", "-"),
+                )
+            )
         for occ_en in occasions_en:
-            out.append(("en", f"Give me a wearable {style_en} look {occ_en}."))
+            out.append(
+                (
+                    "en",
+                    f"Give me a wearable {style_en} look {occ_en}.",
+                    "aest:" + normalize_for_dedup(style_en).replace(" ", "-"),
+                )
+            )
     return out
 
 
-def _build_attribute_material_pool() -> list[tuple[Literal["es", "en"], str]]:
+def _build_attribute_material_pool() -> list[tuple[Literal["es", "en"], str, str]]:
     items = (
         ("chaqueta", "jacket"),
         ("pantalón", "trousers"),
@@ -287,16 +312,28 @@ def _build_attribute_material_pool() -> list[tuple[Literal["es", "en"], str]]:
         ("marrón oscuro", "dark brown"),
         ("negro", "black"),
     )
-    out: list[tuple[Literal["es", "en"], str]] = []
+    out: list[tuple[Literal["es", "en"], str, str]] = []
     for item_es, item_en in items:
         for mat_es, mat_en in materials:
             for col_es, col_en in colors:
-                out.append(("es", f"Busco {item_es} {mat_es} {col_es} para diario."))
-                out.append(("en", f"Show me a {col_en} {mat_en} {item_en} for everyday wear."))
+                out.append(
+                    (
+                        "es",
+                        f"Busco {item_es} {mat_es} {col_es} para diario.",
+                        f"attr:{item_en}-{mat_en}".replace(" ", "-"),
+                    )
+                )
+                out.append(
+                    (
+                        "en",
+                        f"Show me a {col_en} {mat_en} {item_en} for everyday wear.",
+                        f"attr:{item_en}-{mat_en}".replace(" ", "-"),
+                    )
+                )
     return out
 
 
-def _build_budget_exclusion_pool() -> list[tuple[Literal["es", "en"], str]]:
+def _build_budget_exclusion_pool() -> list[tuple[Literal["es", "en"], str, str]]:
     budgets = (40, 55, 70, 80, 95, 110, 150)
     garments = (
         ("una chaqueta estilo workwear", "a workwear jacket"),
@@ -313,48 +350,74 @@ def _build_budget_exclusion_pool() -> list[tuple[Literal["es", "en"], str]]:
         ("sin corbata ni americana", "no tie and no blazer"),
         ("sin sombrero ni gorra", "without hats or caps"),
     )
-    out: list[tuple[Literal["es", "en"], str]] = []
+    out: list[tuple[Literal["es", "en"], str, str]] = []
     for g_es, g_en in garments:
         for b in budgets:
             for ex_es, ex_en in exclusions:
-                out.append(("es", f"Quiero {g_es} por menos de {b} € {ex_es}."))
-                out.append(("en", f"I need {g_en} under €{b} {ex_en}."))
+                out.append(
+                    (
+                        "es",
+                        f"Quiero {g_es} por menos de {b} € {ex_es}.",
+                        "ex:"
+                        + normalize_for_dedup(f"{g_en} {ex_en}").replace(" ", "-"),
+                    )
+                )
+                out.append(
+                    (
+                        "en",
+                        f"I need {g_en} under €{b} {ex_en}.",
+                        "ex:"
+                        + normalize_for_dedup(f"{g_en} {ex_en}").replace(" ", "-"),
+                    )
+                )
     return out
 
 
-def _build_abstention_pool() -> list[tuple[Literal["es", "en"], str]]:
+def _build_abstention_pool() -> list[tuple[Literal["es", "en"], str, str]]:
     prefixes = (
-        "krev",
-        "zolv",
-        "marn",
-        "drak",
-        "vintar",
-        "quor",
-        "lumen",
-        "trel",
-        "sorv",
-        "brix",
-        "halv",
-        "cyn",
+        "plav",
+        "nort",
+        "vask",
+        "drem",
+        "korv",
+        "feln",
+        "tarn",
+        "seld",
+        "bren",
+        "marv",
+        "celt",
+        "griv",
     )
     suffixes = (
-        "flux",
-        "wave",
-        "core",
-        "shift",
-        "line",
-        "grid",
-        "craft",
-        "drift",
-        "loom",
-        "weave",
+        "mode",
+        "fold",
+        "span",
+        "tone",
+        "cast",
+        "helm",
+        "crest",
+        "vale",
+        "mark",
+        "form",
     )
-    out: list[tuple[Literal["es", "en"], str]] = []
+    templates_es = (
+        "Quiero vestir al estilo {token} para salir.",
+        "Busco un look {token} para diario.",
+        "¿Qué prendas definen el estilo {token}?",
+    )
+    templates_en = (
+        "Give me the signature {token} aesthetic outfit.",
+        "Put together a {token} look for the weekend.",
+        "Which garments define the {token} style?",
+    )
+    out: list[tuple[Literal["es", "en"], str, str]] = []
     for p in prefixes:
-        for s in suffixes:
-            token = f"{p}{s}"
-            out.append(("es", f"Quiero vestir al estilo inventado {token} para salir."))
-            out.append(("en", f"Give me the signature {token} aesthetic outfit."))
+        for suffix in suffixes:
+            token = f"{p}{suffix}"
+            for template in templates_es:
+                out.append(("es", template.format(token=token), f"abs:{p}-{suffix}"))
+            for template in templates_en:
+                out.append(("en", template.format(token=token), f"abs:{p}-{suffix}"))
     return out
 
 
@@ -369,7 +432,7 @@ def generate_seed_queries(
     if count < 10:
         raise ValueError("count must be at least 10")
     rng = random.Random(seed)
-    pools: dict[SeedSlice, list[tuple[Literal["es", "en"], str]]] = {
+    pools: dict[SeedSlice, list[tuple[Literal["es", "en"], str, str]]] = {
         "cultural_reference": _build_cultural_pool(),
         "aesthetic_style": _build_aesthetic_pool(),
         "attribute_material": _build_attribute_material_pool(),
@@ -391,11 +454,12 @@ def generate_seed_queries(
         shuffled = list(items)
         rng.shuffle(shuffled)
         target = max(2, round(count * weights[slice_name] * 1.4))
-        for lang, text in shuffled[:target]:
+        for lang, text, family_id in shuffled[:target]:
             mode = modes[idx % len(modes)]
             raw_seeds.append(
                 SeedQuery(
                     seed_id=f"seed-{idx:04d}",
+                    family_id=family_id,
                     slice=slice_name,
                     language=lang,
                     taxonomy_mode=mode,
@@ -417,6 +481,7 @@ def generate_seed_queries(
     return tuple(
         SeedQuery(
             seed_id=f"seed-{i:04d}",
+            family_id=item.family_id,
             slice=item.slice,
             language=item.language,
             taxonomy_mode=item.taxonomy_mode,
@@ -449,7 +514,7 @@ def simulate_teacher_response(
 
     def _pick_category(preferred: Sequence[str], fallback: str) -> str:
         if allowed_set is None:
-            return preferred[0]
+            return next(c for c in preferred if c not in parsed.excluded_types)
         for cand in preferred:
             if cand in allowed_set and cand not in parsed.excluded_types:
                 return cand
@@ -485,7 +550,9 @@ def simulate_teacher_response(
     )
     secondary_cat = _pick_category(("Trousers", "Chinos", "Shirt"), "Trousers")
 
-    desc1 = f"Clean tailored {mat_phrase}{primary_cat.lower()} in a versatile neutral tone"
+    desc1 = (
+        f"Clean tailored {mat_phrase}{primary_cat.lower()} in a versatile neutral tone"
+    )
     if len(desc1) < 12:
         desc1 = f"Classic everyday {primary_cat.lower()} with clean construction"
     desc2 = "Straight-leg cotton chinos in dark navy with a clean relaxed silhouette"
@@ -494,18 +561,18 @@ def simulate_teacher_response(
 
     searches = [
         {
-            "role": "item" if parsed.required_types else "outerwear",
+            "role": "item",
             "distinctive": True,
             "categories": [primary_cat],
-            "description": desc1[:240],
+            "description": desc1[:180],
             "materials": req_materials or ["cotton"],
             "color_families": list(parsed.required_colors[:2]),
         },
         {
-            "role": "bottom",
+            "role": "item",
             "distinctive": False,
             "categories": [secondary_cat],
-            "description": desc2[:240],
+            "description": desc2[:180],
             "materials": ["cotton"],
             "color_families": [],
         },

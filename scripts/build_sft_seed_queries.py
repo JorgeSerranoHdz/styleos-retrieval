@@ -23,12 +23,19 @@ DEFAULT_OUT = ROOT / "data/derived/expander-v1/seeds"
 def load_forbidden_queries(paths: tuple[Path, ...]) -> tuple[str, ...]:
     queries: list[str] = []
     for path in paths:
-        if not path.is_file():
-            continue
         data = json.loads(path.read_text(encoding="utf-8"))
-        for row in data.get("cases", ()):
-            if isinstance(row, dict) and isinstance(row.get("query"), str):
-                queries.append(row["query"])
+        cases = data.get("cases") if isinstance(data, dict) else None
+        reference_rows = cases if isinstance(cases, list) else []
+        reference_queries = [
+            row["query"]
+            for row in reference_rows
+            if isinstance(row, dict)
+            and isinstance(row.get("query"), str)
+            and normalize_for_dedup(row["query"])
+        ]
+        if not reference_queries:
+            raise ValueError(f"Reference file contains zero queries: {path}")
+        queries.extend(reference_queries)
     return tuple(queries)
 
 
@@ -60,6 +67,14 @@ def build_seeds(
         "count": len(seeds),
         "seed": seed,
         "forbidden_reference_count": len(forbidden),
+        "references": {
+            name: {
+                "path": str(path),
+                "sha256": "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest(),
+                "query_count": len(load_forbidden_queries((path,))),
+            }
+            for name, path in (("benchmark", benchmark_path), ("m1", m1_path))
+        },
         "leakage_count": 0,
         "by_slice": dict(Counter(item.slice for item in seeds)),
         "by_language": dict(Counter(item.language for item in seeds)),
@@ -79,9 +94,7 @@ def main() -> int:
     parser.add_argument("--count", type=int, default=600)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
-    manifest = build_seeds(
-        output_dir=args.output_dir, count=args.count, seed=args.seed
-    )
+    manifest = build_seeds(output_dir=args.output_dir, count=args.count, seed=args.seed)
     print(json.dumps(manifest, ensure_ascii=False, indent=2))
     return 0
 

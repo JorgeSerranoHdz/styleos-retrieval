@@ -61,7 +61,7 @@ class SearchBranch(BaseModel):
     role: GarmentRole
     distinctive: bool
     categories: list[str] = Field(min_length=1, max_length=3)
-    description: str = Field(min_length=12, max_length=240)
+    description: str = Field(min_length=12, max_length=180)
     materials: list[str] = Field(default_factory=list, max_length=6)
     color_families: list[str] = Field(default_factory=list, max_length=6)
 
@@ -91,7 +91,9 @@ class ExpanderDecision(BaseModel):
         else:
             stripped = self.question.strip()
             if not 5 <= len(stripped) <= 350:
-                raise ValueError("clarify question must be between 5 and 350 characters")
+                raise ValueError(
+                    "clarify question must be between 5 and 350 characters"
+                )
         return self
 
 
@@ -107,6 +109,8 @@ class ValidationReport:
 
     @property
     def preservation_rate(self) -> float:
+        if self.decision is None:
+            return 0.0
         if self.constraint_checks == 0:
             return 1.0
         return self.constraints_preserved / self.constraint_checks
@@ -121,7 +125,9 @@ def _obj_schema(properties: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def build_json_schema(allowed_categories: Sequence[str] | None = None) -> dict[str, Any]:
+def build_json_schema(
+    allowed_categories: Sequence[str] | None = None,
+) -> dict[str, Any]:
     """Build strict JSON Schema compatible with llama-server, vLLM, and Responses API."""
 
     category_item: dict[str, Any] = (
@@ -140,11 +146,19 @@ def build_json_schema(allowed_categories: Sequence[str] | None = None) -> dict[s
     hard_obj = _obj_schema(
         {
             "budget": {"anyOf": [budget_obj, {"type": "null"}]},
-            "required_categories": {"type": "array", "items": category_item},
-            "excluded_categories": {"type": "array", "items": category_item},
-            "color_families": str_list,
-            "required_materials": str_list,
-            "excluded_attributes": str_list,
+            "required_categories": {
+                "type": "array",
+                "items": category_item,
+                "maxItems": 8,
+            },
+            "excluded_categories": {
+                "type": "array",
+                "items": category_item,
+                "maxItems": 16,
+            },
+            "color_families": {**str_list, "maxItems": 12},
+            "required_materials": {**str_list, "maxItems": 8},
+            "excluded_attributes": {**str_list, "maxItems": 12},
         }
     )
     branch_obj = _obj_schema(
@@ -168,9 +182,9 @@ def build_json_schema(allowed_categories: Sequence[str] | None = None) -> dict[s
                 "maxItems": 3,
                 "items": category_item,
             },
-            "description": {"type": "string", "minLength": 12, "maxLength": 240},
-            "materials": str_list,
-            "color_families": str_list,
+            "description": {"type": "string", "minLength": 12, "maxLength": 180},
+            "materials": {**str_list, "maxItems": 6},
+            "color_families": {**str_list, "maxItems": 6},
         }
     )
     plan_obj = _obj_schema(
@@ -199,6 +213,133 @@ def build_json_schema(allowed_categories: Sequence[str] | None = None) -> dict[s
     )
 
 
+def _category_roots(category: str) -> frozenset[str]:
+    """Normalize English plurals and slash-delimited catalog category variants."""
+
+    return frozenset(
+        word.rstrip("s") for word in re.findall(r"\w+", category.casefold())
+    )
+
+
+def _free_form_category_matches(category: str, excluded: str) -> bool:
+    category_roots = _category_roots(category)
+    excluded_roots = _category_roots(excluded)
+    return bool(category_roots and excluded_roots) and (
+        category_roots <= excluded_roots or excluded_roots <= category_roots
+    )
+
+
+_NEGATIVE_CLAUSE = re.compile(r"\b(?:no\s+|without\s+|non[- ]\s*)[a-z]+", re.IGNORECASE)
+_NEGATIVE_SCOPE = re.compile(
+    r"\b(?:no\s+|without\s+|non[- ]\s*)[^.,;!?\n]+", re.IGNORECASE
+)
+_HAT_CATEGORIES = frozenset(
+    {
+        "Hat",
+        "Hat/beanie",
+        "Beanie",
+        "Cap",
+        "Cap/peaked",
+        "Hat/brim",
+        "Bucket hat",
+        "Felt hat",
+        "Straw hat",
+    }
+)
+
+
+def _text_contains(text: str, term: str) -> bool:
+    """Match an explicitly named term, including simple English plurals."""
+
+    return bool(re.search(rf"\b{re.escape(term.strip())}s?\b", text, re.IGNORECASE))
+
+
+def _positive_text_contains(text: str, term: str) -> bool:
+    """Match a whole term only outside English negative clauses."""
+
+    return _text_contains(_NEGATIVE_SCOPE.sub(" ", text), term)
+
+
+def _excluded_category_groups(categories: Sequence[str]) -> list[frozenset[str]]:
+    """Keep distinct garment concepts, collapsing taxonomy aliases such as hats."""
+
+    groups: set[frozenset[str]] = set()
+    for category in categories:
+        if category in _HAT_CATEGORIES:
+            groups.add(_HAT_CATEGORIES)
+        elif category in {"Boots", "Bootie"}:
+            groups.add(frozenset({"Boots", "Bootie"}))
+        else:
+            groups.add(frozenset({category}))
+    return sorted(groups, key=lambda group: sorted(group))
+
+
+def _excluded_attribute_groups(parsed: QueryConstraints) -> list[frozenset[str]]:
+    """Require explicit coverage of each excluded attribute concept."""
+
+    terms = set(parsed.excluded_terms)
+    groups: list[frozenset[str]] = []
+    if parsed.no_prominent_logos:
+        groups.append(frozenset({"logo"}))
+        terms -= {"logo", "print"}
+    for aliases in ({"logo", "print"}, {"jeans", "denim"}, {"football", "team"}):
+        if terms & aliases:
+            groups.append(frozenset(aliases))
+            terms -= aliases
+    groups.extend(frozenset({term}) for term in sorted(terms))
+    return groups
+
+
+def _role_category_compatible(role: str, category: str) -> bool:
+    groups = (
+        (
+            {
+                "Sneakers",
+                "Boots",
+                "Bootie",
+                "Loafers",
+                "Sandals",
+                "Flat shoe",
+                "Flat shoes",
+                "Flip flop",
+                "Slippers",
+                "Other shoe",
+            },
+            {"footwear", "item"},
+        ),
+        (
+            {
+                "Trousers",
+                "Chinos",
+                "Jeans",
+                "Shorts",
+                "Swimwear bottom",
+                "Pyjama bottom",
+            },
+            {"bottom", "item"},
+        ),
+        (
+            {"Garment Set", "Jumpsuit/Playsuit", "Dungarees", "Pyjama set", "Costumes"},
+            {"full_piece", "item"},
+        ),
+    )
+    for categories, roles in groups:
+        if any(category.strip().casefold() == c.casefold() for c in categories):
+            return role in roles
+    outerwear = {
+        "Jacket",
+        "Coat",
+        "Blazer",
+        "Overshirt",
+        "Tailored Waistcoat",
+        "Outdoor Waistcoat",
+    }
+    return not (
+        any(category.strip().casefold() == c.casefold() for c in outerwear)
+        and role in {"bottom", "footwear"}
+    )
+
+
 def _check_query_preservation(
     decision: ExpanderDecision,
     parsed_query: QueryConstraints,
@@ -213,12 +354,55 @@ def _check_query_preservation(
     plan = decision.plan
     hc = plan.hard_constraints
 
+    for cat in (
+        *hc.required_categories,
+        *hc.excluded_categories,
+        *(cat for branch in plan.searches for cat in branch.categories),
+    ):
+        if cat.strip().casefold() in {"open", "any", "all", "none", "n/a", "free-form"}:
+            errors.append(f"invalid_placeholder_category:{cat}")
+
+    list_values = (
+        *hc.required_categories,
+        *hc.excluded_categories,
+        *hc.color_families,
+        *hc.required_materials,
+        *hc.excluded_attributes,
+        *(
+            value
+            for branch in plan.searches
+            for value in (*branch.categories, *branch.materials, *branch.color_families)
+        ),
+    )
+    if any(not value.strip() for value in list_values):
+        errors.append("empty_list_value")
+    if any(
+        _free_form_category_matches(required, excluded)
+        for required in hc.required_categories
+        for excluded in hc.excluded_categories
+    ):
+        errors.append("conflicting_required_excluded_categories")
+    for branch in plan.searches:
+        normalized_categories = [c.strip().casefold() for c in branch.categories]
+        if len(set(normalized_categories)) != len(normalized_categories):
+            errors.append("duplicate_branch_categories")
+        if any(
+            _NEGATIVE_CLAUSE.search(text)
+            for text in (branch.description, *branch.materials)
+        ):
+            errors.append("negative_clause_in_description")
+        for category in branch.categories:
+            if not _role_category_compatible(branch.role, category):
+                errors.append(f"incompatible_role_category:{branch.role}:{category}")
+
     descriptions = [branch.description.strip() for branch in plan.searches]
     if any(not text for text in descriptions):
         errors.append("empty_search_description")
     if len(set(descriptions)) != len(descriptions):
         errors.append("duplicate_search_descriptions")
-    if len(plan.searches) >= 2 and not any(branch.distinctive for branch in plan.searches):
+    if len(plan.searches) >= 2 and not any(
+        branch.distinctive for branch in plan.searches
+    ):
         errors.append("missing_distinctive_branch")
 
     if allowed_set is not None:
@@ -252,6 +436,18 @@ def _check_query_preservation(
         else:
             errors.append(f"budget_min_not_preserved:{parsed_query.price.min_eur}")
 
+    if parsed_query.price is not None:
+        checks += 1
+        if (
+            hc.budget is not None
+            and hc.budget.currency.upper() == parsed_query.price.currency.upper()
+        ):
+            preserved += 1
+        else:
+            errors.append(
+                f"budget_currency_not_preserved:{parsed_query.price.currency}"
+            )
+
     if parsed_query.excluded_types:
         relevant_excluded = (
             set(parsed_query.excluded_types) & allowed_set
@@ -260,11 +456,28 @@ def _check_query_preservation(
         )
         if relevant_excluded:
             checks += 1
-            branch_cats = {cat for branch in plan.searches for cat in branch.categories}
-            recorded_excluded = {cat.casefold() for cat in hc.excluded_categories}
-            leaked = branch_cats & relevant_excluded
-            missing_record = not any(
-                cat.casefold() in recorded_excluded for cat in relevant_excluded
+
+            def matches(category: str, expected: str) -> bool:
+                return (
+                    _free_form_category_matches(category, expected)
+                    if allowed_set is None
+                    else category == expected
+                )
+
+            leaked = {
+                cat
+                for branch in plan.searches
+                for cat in branch.categories
+                if any(matches(cat, excluded) for excluded in relevant_excluded)
+            }
+            missing_record = any(
+                not any(
+                    matches(recorded, expected)
+                    for recorded in hc.excluded_categories
+                    for expected in group
+                    if allowed_set is None or expected in allowed_set
+                )
+                for group in _excluded_category_groups(sorted(relevant_excluded))
             )
             if leaked or missing_record:
                 errors.append(
@@ -273,36 +486,44 @@ def _check_query_preservation(
             else:
                 preserved += 1
 
+    branch_texts = [
+        text for b in plan.searches for text in (b.description, *b.materials)
+    ]
     if parsed_query.excluded_terms or parsed_query.no_prominent_logos:
         checks += 1
-        attr_blob = " ".join(hc.excluded_attributes).casefold()
-        branch_blob = " ".join(descriptions).casefold()
-        terms = list(parsed_query.excluded_terms)
-        if parsed_query.no_prominent_logos and "logo" not in terms:
-            terms.append("logo")
-        term_leaked = [
-            t
-            for t in terms
-            if re.search(rf"\b{re.escape(t)}\b", branch_blob)
-            and not re.search(
-                rf"\b(?:no|without|non[- ]?)\s+{re.escape(t)}\b", branch_blob
+        groups = _excluded_attribute_groups(parsed_query)
+        missing = [
+            sorted(group)
+            for group in groups
+            if not any(
+                _text_contains(attr, term)
+                for attr in hc.excluded_attributes
+                for term in group
             )
         ]
-        if not attr_blob.strip() or term_leaked:
-            errors.append(f"excluded_attribute_violation:leaked={term_leaked}")
+        term_leaked = sorted(
+            {
+                term
+                for group in groups
+                for term in group
+                if any(_text_contains(text, term) for text in branch_texts)
+            }
+        )
+        if missing or term_leaked:
+            errors.append(
+                f"excluded_attribute_violation:leaked={term_leaked},missing={missing}"
+            )
         else:
             preserved += 1
 
     if parsed_query.required_materials:
         checks += 1
-        plan_materials = {
-            m.casefold()
-            for m in (*hc.required_materials, *(m for b in plan.searches for m in b.materials))
-        }
-        plan_text = " ".join(descriptions).casefold()
         all_present = all(
-            mat.casefold() in plan_materials or mat.casefold() in plan_text
-            for mat in parsed_query.required_materials
+            any(
+                _positive_text_contains(text, material)
+                for text in (*hc.required_materials, *branch_texts)
+            )
+            for material in parsed_query.required_materials
         )
         if all_present:
             preserved += 1
@@ -310,6 +531,53 @@ def _check_query_preservation(
             errors.append(
                 f"required_material_missing:{','.join(parsed_query.required_materials)}"
             )
+
+    if parsed_query.required_colors:
+        checks += 1
+        color_roots = {
+            root
+            for color in parsed_query.required_colors
+            for root in color.casefold().split()
+            if root not in {"dark", "light", "off", "yellowish", "greyish", "other"}
+        }
+        if "blue" in color_roots:
+            color_roots.add("navy")
+        if "grey" in color_roots:
+            color_roots.add("gray")
+        color_texts = [
+            *hc.color_families,
+            *(color for b in plan.searches for color in b.color_families),
+            *descriptions,
+        ]
+        if any(
+            _positive_text_contains(text, root)
+            for text in color_texts
+            for root in color_roots
+        ):
+            preserved += 1
+        else:
+            errors.append("required_color_missing")
+
+    relevant_required = [
+        cat
+        for cat in parsed_query.required_types
+        if allowed_set is None or cat in allowed_set
+    ]
+    if relevant_required:
+        checks += 1
+        if any(
+            (
+                _free_form_category_matches(cat, requested)
+                if allowed_set is None
+                else cat == requested
+            )
+            for b in plan.searches
+            for cat in b.categories
+            for requested in relevant_required
+        ):
+            preserved += 1
+        else:
+            errors.append("required_category_missing")
 
     return errors, checks, preserved
 

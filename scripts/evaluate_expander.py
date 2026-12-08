@@ -15,7 +15,12 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from styleos.expander.contract import validate_decision_against_query
+from styleos.expander.contract import (
+    _free_form_category_matches,
+    _positive_text_contains,
+    _text_contains,
+    validate_decision_against_query,
+)
 from styleos.expander.synthetic_data import (
     TaxonomyMode,
     categories_for_mode,
@@ -52,12 +57,23 @@ def _evaluate_subset(
         kind_match = decision is not None and decision.kind == case["expected_kind"]
 
         taxonomy_ok = False
-        budget_ok: bool | None = None
-        exclusion_ok: bool | None = None
-        material_ok: bool | None = None
-        cue_hit_rate: float | None = None
+        # Applicability is a benchmark property, independent of prediction validity.
+        budget_ok: bool | None = (
+            False if case["expected_budget_max"] is not None else None
+        )
+        exclusion_ok: bool | None = (
+            False
+            if (
+                case["expected_excluded_categories"]
+                or case["expected_excluded_attributes"]
+            )
+            else None
+        )
+        material_ok: bool | None = False if case["expected_materials"] else None
+        cues = case.get("expected_cues") or []
+        cue_hit_rate: float | None = 0.0 if cues else None
 
-        if decision is not None:
+        if decision is not None and kind_match:
             taxonomy_ok = not any(
                 e.startswith(("invalid_taxonomy_category", "invalid_branch_category"))
                 for e in report.errors
@@ -68,39 +84,77 @@ def _evaluate_subset(
                     budget_ok = (
                         hc.budget is not None
                         and hc.budget.max_amount is not None
-                        and abs(hc.budget.max_amount - case["expected_budget_max"]) < 1e-6
+                        and abs(hc.budget.max_amount - case["expected_budget_max"])
+                        < 1e-6
+                        and hc.budget.currency.upper() == "EUR"
                     )
-                if case["expected_excluded_categories"] or case["expected_excluded_attributes"]:
-                    branch_cats = {c for b in decision.plan.searches for c in b.categories}
-                    rec_cats = {c.casefold() for c in hc.excluded_categories}
-                    cat_ok = not (
-                        set(case["expected_excluded_categories"]) & branch_cats
-                    ) and all(
-                        c.casefold() in rec_cats
+                if (
+                    case["expected_excluded_categories"]
+                    or case["expected_excluded_attributes"]
+                ):
+                    branch_cats = {
+                        c for b in decision.plan.searches for c in b.categories
+                    }
+
+                    def matches(
+                        category: str, expected: str, free_form: bool = allowed is None
+                    ) -> bool:
+                        return (
+                            _free_form_category_matches(category, expected)
+                            if free_form
+                            else category == expected
+                        )
+
+                    expected_cats = [
+                        c
                         for c in case["expected_excluded_categories"]
                         if allowed is None or c in allowed
+                    ]
+                    cat_ok = all(
+                        any(
+                            matches(recorded, expected)
+                            for recorded in hc.excluded_categories
+                        )
+                        and not any(
+                            matches(category, expected) for category in branch_cats
+                        )
+                        for expected in expected_cats
                     )
-                    attr_ok = not case["expected_excluded_attributes"] or bool(
-                        hc.excluded_attributes
+                    branch_texts = [
+                        text
+                        for b in decision.plan.searches
+                        for text in (b.description, *b.materials)
+                    ]
+                    attr_ok = all(
+                        any(
+                            _text_contains(attr, expected)
+                            for attr in hc.excluded_attributes
+                        )
+                        and not any(
+                            _text_contains(text, expected) for text in branch_texts
+                        )
+                        for expected in case["expected_excluded_attributes"]
                     )
                     exclusion_ok = cat_ok and attr_ok
                 if case["expected_materials"]:
-                    blob = " ".join(
-                        [
-                            *hc.required_materials,
-                            *(m for b in decision.plan.searches for m in b.materials),
-                            *(b.description for b in decision.plan.searches),
-                        ]
-                    ).casefold()
-                    material_ok = all(m.casefold() in blob for m in case["expected_materials"])
-                cues = case.get("expected_cues") or []
+                    texts = [
+                        *hc.required_materials,
+                        *(m for b in decision.plan.searches for m in b.materials),
+                        *(b.description for b in decision.plan.searches),
+                    ]
+                    material_ok = all(
+                        any(_positive_text_contains(text, material) for text in texts)
+                        for material in case["expected_materials"]
+                    )
                 if cues:
                     text_blob = (
                         decision.plan.interpretation
                         + " "
                         + " ".join(b.description for b in decision.plan.searches)
                     ).casefold()
-                    cue_hit_rate = sum(c.casefold() in text_blob for c in cues) / len(cues)
+                    cue_hit_rate = sum(c.casefold() in text_blob for c in cues) / len(
+                        cues
+                    )
 
         results.append(
             {
@@ -120,28 +174,31 @@ def _evaluate_subset(
             }
         )
 
-    def _rate(items: list[dict[str, Any]], key: str) -> float | None:
-        vals = [i[key] for i in items if i[key] is not None]
-        if not vals:
-            return None
-        return sum(1 for v in vals if v) / len(vals)
-
-    def _mean(items: list[dict[str, Any]], key: str) -> float | None:
-        vals = [float(i[key]) for i in items if i[key] is not None]
-        return statistics.mean(vals) if vals else None
-
     def _agg(items: list[dict[str, Any]]) -> dict[str, Any]:
-        lats = sorted(float(i["latency_ms"]) for i in items if i["latency_ms"] is not None)
+        lats = sorted(
+            float(i["latency_ms"]) for i in items if i["latency_ms"] is not None
+        )
+        rates: dict[str, Any] = {}
+        counts: dict[str, dict[str, float | int]] = {}
+        for metric, key in {
+            "schema_valid_rate": "schema_valid",
+            "valid_overall_rate": "valid_overall",
+            "kind_accuracy": "kind_match",
+            "taxonomy_compliance_rate": "taxonomy_ok",
+            "budget_preservation_rate": "budget_ok",
+            "exclusion_compliance_rate": "exclusion_ok",
+            "material_preservation_rate": "material_ok",
+            "mean_cue_hit_rate": "cue_hit_rate",
+        }.items():
+            values = [i[key] for i in items if i[key] is not None]
+            numerator = sum(values)
+            denominator = len(values)
+            counts[metric] = {"numerator": numerator, "denominator": denominator}
+            rates[metric] = numerator / denominator if denominator else None
         return {
             "n": len(items),
-            "schema_valid_rate": _rate(items, "schema_valid"),
-            "valid_overall_rate": _rate(items, "valid_overall"),
-            "kind_accuracy": _rate(items, "kind_match"),
-            "taxonomy_compliance_rate": _rate(items, "taxonomy_ok"),
-            "budget_preservation_rate": _rate(items, "budget_ok"),
-            "exclusion_compliance_rate": _rate(items, "exclusion_ok"),
-            "material_preservation_rate": _rate(items, "material_ok"),
-            "mean_cue_hit_rate": _mean(items, "cue_hit_rate"),
+            **rates,
+            "metric_counts": counts,
             "p50_latency_ms": round(statistics.median(lats), 3) if lats else None,
             "p95_latency_ms": (
                 round(lats[math.ceil(0.95 * len(lats)) - 1], 3) if lats else None
@@ -177,7 +234,9 @@ def evaluate_benchmark(
     preds: dict[str, dict[str, Any]] = {}
     if not fake:
         if predictions_path is None or not predictions_path.is_file():
-            raise FileNotFoundError("predictions JSONL is required unless --fake is set")
+            raise FileNotFoundError(
+                "predictions JSONL is required unless --fake is set"
+            )
         for line in predictions_path.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
