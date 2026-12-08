@@ -99,13 +99,13 @@ def test_lora_r1_yaml_matches_mlx_lm_schema() -> None:
     assert cfg["fine_tune_type"] == "lora"
     assert cfg["num_layers"] == 16
     assert cfg["batch_size"] == 4
-    assert cfg["iters"] == 500
+    assert cfg["iters"] == 300
     assert abs(float(cfg["learning_rate"]) - 1e-4) < 1e-12
     assert cfg["max_seq_length"] == 2048
     assert cfg["mask_prompt"] is True
-    assert cfg["val_batches"] == 15
-    assert cfg["steps_per_eval"] == 50
-    assert cfg["save_every"] == 100
+    assert cfg["val_batches"] == -1
+    assert cfg["steps_per_eval"] == 25
+    assert cfg["save_every"] == 50
     assert cfg["seed"] == 42
     assert cfg["lora_parameters"] == {
         "rank": 16,
