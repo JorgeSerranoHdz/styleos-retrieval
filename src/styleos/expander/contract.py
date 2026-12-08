@@ -224,6 +224,9 @@ def _category_roots(category: str) -> frozenset[str]:
 def _free_form_category_matches(category: str, excluded: str) -> bool:
     category_roots = _category_roots(category)
     excluded_roots = _category_roots(excluded)
+    headwear = {"hat", "cap", "beanie"}
+    if category_roots & headwear and excluded_roots & headwear:
+        return True
     return bool(category_roots and excluded_roots) and (
         category_roots <= excluded_roots or excluded_roots <= category_roots
     )
@@ -319,7 +322,11 @@ def _role_category_compatible(role: str, category: str) -> bool:
             {"bottom", "item"},
         ),
         (
-            {"Garment Set", "Jumpsuit/Playsuit", "Dungarees", "Pyjama set", "Costumes"},
+            {"Dungarees"},
+            {"bottom", "full_piece", "item"},
+        ),
+        (
+            {"Garment Set", "Jumpsuit/Playsuit", "Pyjama set", "Costumes"},
             {"full_piece", "item"},
         ),
     )
@@ -470,6 +477,15 @@ def _check_query_preservation(
                 for cat in branch.categories
                 if any(matches(cat, excluded) for excluded in relevant_excluded)
             }
+            headwear_leaked = allowed_set is None and any(
+                _category_roots(excluded) & {"hat", "cap", "beanie"}
+                for excluded in relevant_excluded
+            ) and any(
+                _text_contains(text, term)
+                for branch in plan.searches
+                for text in (branch.description, *branch.materials)
+                for term in ("hat", "cap", "beanie")
+            )
             missing_record = any(
                 not any(
                     matches(recorded, expected)
@@ -479,9 +495,9 @@ def _check_query_preservation(
                 )
                 for group in _excluded_category_groups(sorted(relevant_excluded))
             )
-            if leaked or missing_record:
+            if leaked or missing_record or headwear_leaked:
                 errors.append(
-                    f"excluded_category_violation:leaked={sorted(leaked)},missing={missing_record}"
+                    f"excluded_category_violation:leaked={sorted(leaked)},missing={missing_record},headwear_leaked={headwear_leaked}"
                 )
             else:
                 preserved += 1
@@ -500,13 +516,27 @@ def _check_query_preservation(
                 for attr in hc.excluded_attributes
                 for term in group
             )
+            and not (
+                group == frozenset({"jeans", "denim"})
+                and (allowed_set is None or "Jeans" in allowed_set)
+                and any(
+                    category.strip().casefold() in {"jeans", "denim"}
+                    for category in hc.excluded_categories
+                )
+            )
         ]
         term_leaked = sorted(
             {
                 term
                 for group in groups
                 for term in group
-                if any(_text_contains(text, term) for text in branch_texts)
+                if any(
+                    _text_contains(text, term)
+                    for text in (
+                        *branch_texts,
+                        *(cat for b in plan.searches for cat in b.categories),
+                    )
+                )
             }
         )
         if missing or term_leaked:

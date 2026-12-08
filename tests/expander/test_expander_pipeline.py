@@ -1140,6 +1140,92 @@ def test_evaluation_open_exclusion_matching_normalizes_category_roots() -> None:
     )
 
 
+@pytest.mark.parametrize("role", ["bottom", "full_piece", "item", "top"])
+def test_dungarees_support_bottom_and_full_piece_roles(role: str) -> None:
+    payload = _sample_plan_payload()
+    payload["plan"]["searches"][1].update(categories=["Dungarees"], role=role)
+    report = validate_decision_against_query(json.dumps(payload), "An outfit")
+    assert report.valid is (role != "top")
+
+
+@pytest.mark.parametrize(
+    "mode,recorded",
+    [("open", "Jeans"), ("open", "Denim"), ("general_ecommerce", "Jeans")],
+)
+@pytest.mark.parametrize("leak", [None, "description", "materials", "categories"])
+def test_denim_category_exclusion_covers_attributes_without_leaks(
+    recorded: str, mode: str, leak: str | None
+) -> None:
+    allowed = eval_mod.categories_for_mode(mode)
+    case = _metric_case(
+        query="An outfit with no jeans",
+        taxonomy_mode=mode,
+        expected_budget_max=None,
+        expected_excluded_categories=[],
+        expected_excluded_attributes=["jeans", "denim"],
+        expected_materials=[],
+        expected_cues=[],
+    )
+    payload = _sample_plan_payload(
+        hard_constraints={"excluded_categories": [recorded], "excluded_attributes": []}
+    )
+    if leak is not None:
+        payload["plan"]["searches"][1][leak] = (
+            "Straight blue denim trousers" if leak == "description" else ["Jeans"]
+        )
+    raw = json.dumps(payload)
+    validation = validate_decision_against_query(
+        raw, case["query"], allowed_categories=allowed
+    )
+    assert validation.valid is (leak is None)
+    report = eval_mod._evaluate_subset(
+        [case], {case["id"]: {"raw_output": raw}}, fake=False
+    )
+    assert report["summary"]["exclusion_compliance_rate"] == float(leak is None)
+
+
+def test_denim_category_credit_requires_jeans_in_closed_taxonomy() -> None:
+    payload = _sample_plan_payload(
+        hard_constraints={"excluded_categories": ["Denim"], "excluded_attributes": []}
+    )
+    report = validate_decision_against_query(
+        json.dumps(payload),
+        "An outfit with no jeans",
+        allowed_categories=["Jacket", "Trousers", "Denim"],
+    )
+    assert any(e.startswith("excluded_attribute_violation") for e in report.errors)
+
+
+@pytest.mark.parametrize("headwear", ["Hat", "Cap", "Beanie"])
+@pytest.mark.parametrize("leak", [None, "description", "materials", "categories"])
+def test_open_headwear_exclusion_matches_synonyms_without_leaks(
+    headwear: str, leak: str | None
+) -> None:
+    case = _metric_case(
+        query="An outfit without a cap",
+        expected_budget_max=None,
+        expected_excluded_categories=["Cap"],
+        expected_excluded_attributes=[],
+        expected_materials=[],
+        expected_cues=[],
+    )
+    payload = _sample_plan_payload(
+        hard_constraints={"excluded_categories": ["Hat"], "excluded_attributes": []}
+    )
+    if leak is not None:
+        payload["plan"]["searches"][0][leak] = (
+            f"Cotton jacket with a matching {headwear.lower()}"
+            if leak == "description"
+            else [headwear]
+        )
+    raw = json.dumps(payload)
+    assert validate_decision_against_query(raw, case["query"]).valid is (leak is None)
+    report = eval_mod._evaluate_subset(
+        [case], {case["id"]: {"raw_output": raw}}, fake=False
+    )
+    assert report["summary"]["exclusion_compliance_rate"] == float(leak is None)
+
+
 def test_logo_exclusion_requires_logo_and_rejects_plural_leaks() -> None:
     payload = _sample_plan_payload(hard_constraints={"excluded_attributes": ["print"]})
     report = validate_decision_against_query(

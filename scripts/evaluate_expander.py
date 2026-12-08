@@ -16,6 +16,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from styleos.expander.contract import (
+    _category_roots,
     _free_form_category_matches,
     _positive_text_contains,
     _text_contains,
@@ -110,6 +111,11 @@ def _evaluate_subset(
                         for c in case["expected_excluded_categories"]
                         if allowed is None or c in allowed
                     ]
+                    branch_texts = [
+                        text
+                        for b in decision.plan.searches
+                        for text in (b.description, *b.materials)
+                    ]
                     cat_ok = all(
                         any(
                             matches(recorded, expected)
@@ -118,20 +124,40 @@ def _evaluate_subset(
                         and not any(
                             matches(category, expected) for category in branch_cats
                         )
+                        and not (
+                            allowed is None
+                            and _category_roots(expected) & {"hat", "cap", "beanie"}
+                            and any(
+                                _text_contains(text, term)
+                                for text in branch_texts
+                                for term in ("hat", "cap", "beanie")
+                            )
+                        )
                         for expected in expected_cats
                     )
-                    branch_texts = [
-                        text
-                        for b in decision.plan.searches
-                        for text in (b.description, *b.materials)
-                    ]
                     attr_ok = all(
-                        any(
-                            _text_contains(attr, expected)
-                            for attr in hc.excluded_attributes
+                        (
+                            any(
+                                _text_contains(attr, expected)
+                                for attr in hc.excluded_attributes
+                            )
+                            or (
+                                expected.casefold() in {"jeans", "denim"}
+                                and (allowed is None or "Jeans" in allowed)
+                                and any(
+                                    category.strip().casefold() in {"jeans", "denim"}
+                                    for category in hc.excluded_categories
+                                )
+                            )
                         )
                         and not any(
-                            _text_contains(text, expected) for text in branch_texts
+                            _text_contains(text, term)
+                            for text in (*branch_texts, *branch_cats)
+                            for term in (
+                                ("jeans", "denim")
+                                if expected.casefold() in {"jeans", "denim"}
+                                else (expected,)
+                            )
                         )
                         for expected in case["expected_excluded_attributes"]
                     )
